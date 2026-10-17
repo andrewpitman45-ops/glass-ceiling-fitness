@@ -9,6 +9,81 @@ import WeightTracker from './WeightTracker'
 import { ProfileForm } from './Profiles'
 import { supabase } from './supabase'
 
+// Your personal plan. These are estimated DAILY ranges, not measured calories.
+// The plan is imported only when you click the button; it does not reset history.
+const PERSONAL_DAY_DETAILS = {
+  monday: { title: 'Upper body', low: 350, high: 500 },
+  tuesday: { title: 'Run + abs', low: 325, high: 475 },
+  wednesday: { title: 'Legs at YMCA', low: 400, high: 550 },
+  thursday: { title: 'Recovery + abs', low: 225, high: 325 },
+  friday: { title: 'Upper body + light legs', low: 400, high: 550 },
+  saturday: { title: 'Cardio + abs', low: 325, high: 425 },
+  sunday: { title: 'Rest', low: 0, high: 0 },
+}
+
+const PERSONAL_WORKOUT_PLAN = {
+  monday: [
+    ['Dumbbell bench press', '3 × 8–12 — 35–40 lb'],
+    ['One-arm row', '3 × 10–12/side — 40 lb'],
+    ['Shoulder press', '3 × 8–12 — 30–35 lb'],
+    ['Curls', '2 × 10–15 — 30 lb, or lighter if swinging'],
+    ['Triceps extension', '2 × 10–15 — one 30 lb dumbbell, both hands'],
+    ['Push-ups', '2 sets — stop with 2–3 clean reps remaining'],
+    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
+  ],
+  tuesday: [
+    ['Run/jog', '30 minutes'],
+    ['Hanging knee/leg raises', '3 × 25'],
+    ['Sit-ups', '3 sets — reps not specified; edit as needed'],
+    ['Side plank', '2 × 20–40 seconds/side'],
+    ['Push-ups', '2 sets — reps not specified; edit as needed'],
+  ],
+  wednesday: [
+    ['Leg press', '3 × 8–12 — 190 lb'],
+    ['Dumbbell Romanian deadlift', '3 × 8–12 — 30–40 lb per hand'],
+    ['Seated leg curl', '3 × 10–15 — 75 lb'],
+    ['Leg extension', '2 × 10–15 — 65 lb'],
+    ['Hip abductor', '2 × 15–20 — 85 lb'],
+    ['Calf raises', '3 × 15–20 — body weight'],
+    ['Chest press', '2 sets — stop with 2–3 clean reps remaining'],
+    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
+  ],
+  thursday: [
+    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
+    ['Sit-ups', '3 × max clean reps'],
+  ],
+  friday: [
+    ['Pull-ups', '3 × 5–10 — assisted as needed'],
+    ['Dumbbell bench press', '3 × 8–12 — 35–40 lb'],
+    ['One-arm row', '3 × 10–12/side — 40 lb'],
+    ['Goblet squat', '2 × 10–15 — one 30–40 lb dumbbell at chest'],
+    ['Dumbbell Romanian deadlift', '2 × 10–12 — 30–40 lb per hand'],
+    ['Lateral raises', '2 × 12–20 — 10–20 lb'],
+    ['Sit-ups', '3 × max clean reps'],
+    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
+  ],
+  saturday: [
+    ['Incline treadmill walk', '30 minutes — 3.8 mph, 8% incline'],
+    ['Hanging knee/leg raises', '3 × 8–15'],
+    ['Flutter kicks', '2 × 20–40 seconds'],
+    ['Side bends', '2 × 12–15/side — one 30 lb dumbbell'],
+  ],
+  sunday: [],
+}
+
+function personalWorkoutItems() {
+  return Object.fromEntries(Object.entries(PERSONAL_WORKOUT_PLAN).map(([day, items]) => [
+    day,
+    items.map(([name, prescription]) => ({
+      name, prescription, dayTitle: PERSONAL_DAY_DETAILS[day].title,
+      session: '', notes: '', sets: '', reps: '', weight: '',
+    })),
+  ]))
+}
+
+const PERSONAL_WEEKLY_LOW = Object.values(PERSONAL_DAY_DETAILS).reduce((sum, day) => sum + day.low, 0)
+const PERSONAL_WEEKLY_HIGH = Object.values(PERSONAL_DAY_DETAILS).reduce((sum, day) => sum + day.high, 0)
+
 const exerciseLibrary = {
   Cardio: [
     'Treadmill Walking',
@@ -257,6 +332,15 @@ const workout = weeklyWorkouts[selectedDay] || []
     updateProfile({ completed: next })
   }
 
+  function loadPersonalWorkoutPlan() {
+    const hasExisting = Object.values(weeklyWorkouts).some(items => items.length > 0)
+    if (hasExisting && !window.confirm('Add missing exercises from your personal plan? Existing exercises and workout history will be kept.')) return
+    // mergeWorkoutPlan adds only missing name/session combinations, never replaces existing ones.
+    const nextWeeklyWorkouts = mergeWorkoutPlan(weeklyWorkouts, personalWorkoutItems())
+    updateProfile({ weeklyWorkouts: nextWeeklyWorkouts, personalPlanLoaded: true })
+    setScreen('home')
+  }
+
   function importWorkoutPlan() {
     const parsedPlan = parseWorkoutPlanText(pastedWorkout, selectedDay)
     const daysWithExercises = Object.entries(parsedPlan).filter(([, exercises]) => exercises.length > 0)
@@ -359,15 +443,17 @@ const workout = weeklyWorkouts[selectedDay] || []
     [selectedDay]: finishedWorkout,
   }
 
-  const nextCaloriesBurned = [
+  // Imported prescriptions have no measured duration/reps for the MET calculator.
+  // Never turn the daily planning range into recorded calories or save a fake 0-calorie log.
+  const nextCaloriesBurned = workoutCalories > 0 ? [
     ...(profile.caloriesBurned || []),
     {
-      id: `workout-${localDate()}-${selectedDay}-${profile.sessions + 1}`,
+      id: `workout-${localDate()}-${selectedDay}-${(profile.sessions || 0) + 1}`,
       date: localDate(),
-      activity: `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} workout`,
+      activity: `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} workout (calculated estimate)`,
       calories: workoutCalories,
     },
-  ]
+  ] : (profile.caloriesBurned || [])
 
   const workoutDate = localDate()
   const monthlyWorkoutDates = Array.from(new Set([
@@ -384,7 +470,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   updateProfile({
     weeklyWorkouts: nextWeeklyWorkouts,
     completed: [],
-    sessions: profile.sessions + 1,
+    sessions: (profile.sessions || 0) + 1,
     caloriesBurned: nextCaloriesBurned,
     rewardMonth: currentMonth(),
     monthlyWorkoutDates,
@@ -540,6 +626,13 @@ const workout = weeklyWorkouts[selectedDay] || []
         ) : (
           <>
             {daySelector}
+            <section className="workout-card">
+              <h3>My Weekly Workout Plan</h3>
+              <p>Estimated exercise calories today: <strong>{PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal</strong></p>
+              <p>Estimated weekly total: <strong>{PERSONAL_WEEKLY_LOW.toLocaleString()}–{PERSONAL_WEEKLY_HIGH.toLocaleString()} cal</strong></p>
+              <p className="small-text">These are planning estimates, not calories you have burned. Recorded activity remains separate.</p>
+              <button className="secondary-button" type="button" disabled={saving} onClick={loadPersonalWorkoutPlan}>Load My Weekly Plan</button>
+            </section>
             <div className="stats-grid">
               <section className="stat-card"><p>Workouts this month</p><h3>{monthlyWorkoutCount}</h3></section>
               <section className="stat-card"><p>Exercises scheduled</p><h3>{workout.length}</h3></section>
@@ -547,6 +640,7 @@ const workout = weeklyWorkouts[selectedDay] || []
             <p className="small-text selected-day-label">{selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)}</p>
             <section className="workout-card">
               {workout[0]?.dayTitle && <h3>{workout[0].dayTitle}</h3>}
+              {selectedDay === 'sunday' && workout.length === 0 && <p>Rest day — optional relaxed walk. No required workout.</p>}
               {workout.map((item, index) => <div key={index}>
                 {item.session && item.session !== workout[index - 1]?.session && <h4>{item.session}</h4>}
                 <p><strong>{item.name}</strong>{item.prescription && ' — ' + item.prescription}</p>
@@ -599,6 +693,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
         <section className="workout-card">
           <p className="small-text">Paste a workout plan</p>
+          <p className="small-text">Personal plan estimate for {selectedDay}: {PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal (full day, not per exercise).</p>
           <h3>Paste a plan</h3>
           <textarea
             className="paste-workout"
@@ -813,7 +908,7 @@ const workout = weeklyWorkouts[selectedDay] || []
               )}
 
               <p className="calorie-estimate">
-                {exercise.prescription ? 'Calories not estimated for this prescription' : `Estimated calories: ${estimateCalories(exercise, profile.bodyWeight)}`}
+                {exercise.prescription ? 'Included in the daily plan estimate; no individual calorie calculation' : `Estimated calories: ${estimateCalories(exercise, profile.bodyWeight)}`}
               </p>
 
             </div>
@@ -862,6 +957,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
         {daySelector}
 
+        <p className="small-text">Estimated full-day exercise calories: {PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal. This is not a recorded burn.</p>
         <section className="goal-card">
 
           <div className="goal-header">
@@ -933,7 +1029,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 )}
 
                 <p className="calorie-estimate">
-                  {exercise.prescription ? 'Calories not estimated for this prescription' : `Estimated calories: ${estimateCalories(exercise, profile.bodyWeight)}`}
+                  {exercise.prescription ? 'Included in the daily plan estimate; no individual calorie calculation' : `Estimated calories: ${estimateCalories(exercise, profile.bodyWeight)}`}
                 </p>
 
                 <button

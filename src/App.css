@@ -433,3 +433,20 @@ html[data-theme="dark"] .main-button:hover {
   background: #e92740;
   border-color: #e92740;
 }
+
+html[data-theme="dark"] .dashboard .day-picker {
+  background: #111d28;
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .dashboard .day-picker select {
+  color-scheme: dark;
+  background: #0b151e;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .dashboard .day-picker option {
+  background: #0b151e;
+  color: var(--text);
+}

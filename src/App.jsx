@@ -71,6 +71,17 @@ const PERSONAL_WORKOUT_PLAN = {
   sunday: [],
 }
 
+const EMPTY_WEEKLY_WORKOUTS = {
+  monday: [],
+  tuesday: [],
+  wednesday: [],
+  thursday: [],
+  friday: [],
+  saturday: [],
+  sunday: [],
+  extra: [],
+}
+
 function personalWorkoutItems() {
   return Object.fromEntries(Object.entries(PERSONAL_WORKOUT_PLAN).map(([day, items]) => [
     day,
@@ -370,6 +381,28 @@ const workout = weeklyWorkouts[selectedDay] || []
     onSignOut()
   }
 
+  function clearWorkoutData() {
+    setMenuOpen(false)
+    if (!window.confirm('Wipe all saved workout plans, workout history, completion, workout progress, and calories-burned logs? Your profile, nutrition, and weight data will be kept. This cannot be undone.')) {
+      return
+    }
+
+    setScreen('home')
+    updateProfile({
+      workout: [],
+      weeklyWorkouts: { ...EMPTY_WEEKLY_WORKOUTS },
+      workoutHistory: [],
+      completed: [],
+      sessions: 0,
+      caloriesBurned: [],
+      rewardMonth: currentMonth(),
+      monthlyWorkoutDates: [],
+      completedWeeks: [],
+      rewardPoints: 0,
+      personalPlanLoaded: false,
+    })
+  }
+
   function addExercise(name) {
     const alreadyAdded = workout.some(
       (exercise) => exercise.name === name
@@ -533,6 +566,7 @@ const workout = weeklyWorkouts[selectedDay] || []
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('calories') }}>Calories</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('info') }}>Exercise guide</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); onToggleTheme() }}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
+            <button className="settings-menu-item danger" type="button" disabled={saving} onClick={clearWorkoutData}>Wipe saved workouts</button>
             <a className="settings-menu-item" href="?legal=terms">Terms of Use / EULA</a>
             <a className="settings-menu-item" href="?legal=privacy">Privacy Policy</a>
             <a className="settings-menu-item" href="?legal=disclaimer">Health Disclaimer</a>

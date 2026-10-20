@@ -59,6 +59,8 @@ h1, h2, h3, p { margin-top: 0; }
 .settings-menu-panel { position: absolute; z-index: 10; top: calc(100% + 8px); right: 0; min-width: 160px; padding: 6px; background: linear-gradient(140deg, #ffffff, #ffffff); border: 1px solid #dfc5c8; border-radius: 10px; box-shadow: 0 16px 35px #32101814; }
 .settings-menu-item { display: block; width: 100%; min-height: 40px; padding: 9px 12px; border: 0; border-radius: 7px; background: transparent; color: var(--text); text-align: left; font-size: 13px; }
 .settings-menu-item:hover, .settings-menu-item:focus-visible { background: #fff1f2; color: var(--accent); outline: 0; }
+.settings-menu-item.danger { color: #b42336; }
+.settings-menu-item.danger:hover, .settings-menu-item.danger:focus-visible { background: #fff1f2; color: #b42336; }
 .menu-lines { display: grid; gap: 4px; width: 20px; }
 .menu-lines span { display: block; height: 2px; border-radius: 2px; background: var(--accent); }
 .day-selector { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 1040px; margin: 0 auto 20px; }
@@ -320,6 +322,8 @@ html[data-theme="dark"] .secondary-button:hover, html[data-theme="dark"] .sign-o
 html[data-theme="dark"] .exercise button:hover, html[data-theme="dark"] .profile-choice:hover, html[data-theme="dark"] .profile-nav button.nav-action:hover { background: #1c3441; border-color: var(--accent); }
 html[data-theme="dark"] .settings-menu-item { color: var(--text); }
 html[data-theme="dark"] .settings-menu-item:hover, html[data-theme="dark"] .settings-menu-item:focus-visible, html[data-theme="dark"] .food-results button:hover { background: #1b303a; color: var(--accent); }
+html[data-theme="dark"] .settings-menu-item.danger { color: #ff9292; }
+html[data-theme="dark"] .settings-menu-item.danger:hover, html[data-theme="dark"] .settings-menu-item.danger:focus-visible { background: #382329; color: #ffb0b0; }
 html[data-theme="dark"] .day-selector .main-button { background: var(--accent); color: #06161b; }
 html[data-theme="dark"] .profile-form input, html[data-theme="dark"] .profile-form select, html[data-theme="dark"] .profile-form textarea,
 html[data-theme="dark"] .exercise-inputs input, html[data-theme="dark"] .nutrition-inputs input, html[data-theme="dark"] .nutrition-inputs select,

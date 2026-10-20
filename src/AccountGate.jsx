@@ -434,9 +434,9 @@ export default function AccountGate() {
   const [error, setError] = useState('')
   const [theme, setTheme] = useState(() => {
     try {
-      return window.localStorage.getItem('glass-ceiling-fitness.theme') === 'dark' ? 'dark' : 'light'
+      return window.localStorage.getItem('glass-ceiling-fitness.theme') === 'light' ? 'light' : 'dark'
     } catch {
-      return 'light'
+      return 'dark'
     }
   })
 

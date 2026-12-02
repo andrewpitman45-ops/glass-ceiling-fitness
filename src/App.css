@@ -855,3 +855,25 @@ html[data-theme="dark"] .dashboard.quest-theme textarea::placeholder {
   color: #596781;
   opacity: 1;
 }
+
+html[data-theme="dark"] .dashboard.quest-theme .day-picker label,
+html[data-theme="dark"] .dashboard.quest-theme .day-picker label strong {
+  color: #17233c;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme .day-picker label span {
+  color: #46536b;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options label {
+  color: #17233c;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options label:has(input:checked) {
+  background: #fff2bd;
+  border-color: #2458d3;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options small {
+  color: #46536b;
+}

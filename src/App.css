@@ -865,6 +865,12 @@ html[data-theme="dark"] .dashboard.quest-theme .day-picker label span {
   color: #46536b;
 }
 
+html[data-theme="dark"] .dashboard.quest-theme .day-picker {
+  color: #17233c;
+  background: #fffefa;
+  border-color: #273554;
+}
+
 html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options label {
   color: #17233c;
 }

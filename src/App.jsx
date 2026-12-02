@@ -476,7 +476,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   const navigation = (
     <nav className="profile-nav" aria-label="Profile navigation">
-      <button className="nav-action" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Quest Log' : 'Log Workout'}</button>
+      <button className="nav-action" onClick={() => setScreen('home')}>Dashboard</button>
       <button className="nav-action" onClick={() => setScreen('nutrition')}>Log Food</button>
       <button className="nav-action" onClick={() => setScreen('weight')}>Progress</button>
       {isQuestTheme && <button className="nav-action" onClick={() => setScreen('dex')}>Fitness Dex</button>}
@@ -493,7 +493,7 @@ const workout = weeklyWorkouts[selectedDay] || []
         </button>
         {menuOpen && (
           <div className="settings-menu-panel" id="settings-menu-panel">
-            <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('home') }}>Dashboard</button>
+            <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('builder') }}>{isQuestTheme ? 'Quest Log' : 'Log Workout'}</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('info') }}>Exercise guide</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); onToggleTheme() }}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
             <button className="settings-menu-item danger" type="button" disabled={saving} onClick={clearWorkoutData}>Wipe saved workouts</button>

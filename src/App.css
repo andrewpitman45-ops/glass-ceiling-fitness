@@ -840,3 +840,18 @@ html[data-theme="dark"] .dashboard.quest-theme .day-picker select {
   background: #fffefa;
   border-color: #63718a;
 }
+
+html[data-theme="dark"] .dashboard.quest-theme input,
+html[data-theme="dark"] .dashboard.quest-theme select,
+html[data-theme="dark"] .dashboard.quest-theme textarea {
+  color-scheme: light;
+  color: #17233c;
+  background: #fffefa;
+  border-color: #63718a;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme input::placeholder,
+html[data-theme="dark"] .dashboard.quest-theme textarea::placeholder {
+  color: #596781;
+  opacity: 1;
+}

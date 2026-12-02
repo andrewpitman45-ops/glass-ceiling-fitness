@@ -1186,21 +1186,169 @@ html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options sma
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
 
-  @media (max-width: 680px) {
-    .pokemon-field-card {
-      grid-template-columns: 1fr;
-    }
+@media (max-width: 680px) {
+  .dashboard.pokemon-theme {
+    padding: 18px 14px 40px;
+  }
 
-    .pokemon-field-art {
-      grid-row: 1;
-      min-height: 190px;
-      max-height: 245px;
-    }
+  .dashboard.pokemon-theme .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
 
-    .pokemon-meadow {
-      min-height: 190px;
-      max-height: 245px;
-    }
+  .dashboard.pokemon-theme .profile-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .dashboard.pokemon-theme .profile-nav button.nav-action {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 6px;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .dashboard.pokemon-theme .settings-menu {
+    min-width: 0;
+  }
+
+  .dashboard.pokemon-theme .settings-menu-panel {
+    width: min(240px, calc(100vw - 28px));
+    max-height: min(65svh, 420px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .dashboard.pokemon-theme .pokemon-field-card {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard.pokemon-theme .pokemon-field-art {
+    grid-row: 1;
+    min-height: 190px;
+    max-height: 245px;
+  }
+
+  .dashboard.pokemon-theme .pokemon-meadow {
+    min-height: 190px;
+    max-height: 245px;
+  }
+
+  .dashboard.pokemon-theme .pokemon-field-copy {
+    padding: 18px;
+  }
+
+  .dashboard.pokemon-theme .day-picker {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .dashboard.pokemon-theme .day-picker select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard.pokemon-theme .goal-card,
+  .dashboard.pokemon-theme .workout-card,
+  .dashboard.pokemon-theme .stat-card,
+  .dashboard.pokemon-theme .reward-card,
+  .dashboard.pokemon-theme .quest-profile {
+    padding: 18px;
+  }
+
+  .dashboard.pokemon-theme .stats-grid {
+    gap: 10px;
+  }
+
+  .dashboard.pokemon-theme .stat-card h3 {
+    font-size: 28px;
+  }
+
+  .dashboard.pokemon-theme .quest-xp-labels {
+    flex-wrap: wrap;
+    font-size: 11px;
+  }
+
+  .dashboard.pokemon-theme .exercise {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .dashboard.pokemon-theme .exercise > span {
+    flex: 1 1 100%;
+  }
+
+  .dashboard.pokemon-theme .exercise-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .dashboard.pokemon-theme .builder-title {
+    align-items: flex-start;
+  }
+
+  .dashboard.pokemon-theme .nutrition-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .dashboard.pokemon-theme .nutrition-item > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .dashboard.pokemon-theme .nutrition-item button {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .dashboard.pokemon-theme .macro-row {
+    grid-template-columns: 58px minmax(0, 1fr) 42px;
+    gap: 8px;
+  }
+
+  .dashboard.pokemon-theme .reward-card {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard.pokemon-theme .profile-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard.pokemon-theme .pokemon-field-art,
+  .dashboard.pokemon-theme .pokemon-meadow {
+    min-height: 170px;
+    max-height: 210px;
+  }
+
+  .dashboard.pokemon-theme .nutrition-summary > div {
+    padding: 12px;
+  }
+
+  .dashboard.pokemon-theme .nutrition-summary strong {
+    font-size: 24px;
   }
 }

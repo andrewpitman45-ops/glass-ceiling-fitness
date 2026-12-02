@@ -200,6 +200,8 @@ button:disabled { cursor: wait; opacity: .6; }
 .day-picker { max-width: 1040px; margin: 0 auto 24px; padding: 20px 24px; border: 1px solid #dfc5c8; border-radius: 28px; background: #ffffff; justify-content: space-between; }
 .day-picker label span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
 .bubble-control select { min-height: 48px; min-width: 180px; max-width: 100%; padding: 12px 36px 12px 18px; border-radius: 20px; border: 1px solid #b88e94; color: var(--text); background: #ffffff; }
+.day-picker select { border-color: #4f83a0; color: #102a43; background: #e6f4ff; color-scheme: light; }
+.day-picker option { background: #ffffff; color: #102a43; }
 .category-picker { margin-top: 20px; }
 .space-bubbles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1040px; margin: 24px auto; }
 .space-bubble { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-height: 180px; padding: 24px; border: 1px solid #dfc5c8; border-radius: 32px; text-align: left; color: var(--text); background: linear-gradient(135deg, #fff1f2, #fff1f2); box-shadow: inset 0 1px #c51f3518, 0 10px 26px #32101814; }
@@ -444,15 +446,15 @@ html[data-theme="dark"] .dashboard .day-picker {
 }
 
 html[data-theme="dark"] .dashboard .day-picker select {
-  color-scheme: dark;
-  background: #0b151e;
-  border-color: var(--line);
-  color: var(--text);
+  color-scheme: light;
+  background: #e6f4ff;
+  border-color: #4f83a0;
+  color: #102a43;
 }
 
 html[data-theme="dark"] .dashboard .day-picker option {
-  background: #0b151e;
-  color: var(--text);
+  background: #ffffff;
+  color: #102a43;
 }
 
 .dashboard.quest-theme {

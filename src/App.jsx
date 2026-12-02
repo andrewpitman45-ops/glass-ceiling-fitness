@@ -183,12 +183,28 @@ function weekStart(dateString) {
   return date.toISOString().slice(0, 10)
 }
 
-function normalizeRewards(profile) {
+function normalizeRewards(profile, trackRewards) {
   profile = cleanWorkoutProfile(profile)
+  const monthlyWorkoutDates = profile.rewardMonth === currentMonth() &&
+    Array.isArray(profile.monthlyWorkoutDates)
+    ? profile.monthlyWorkoutDates
+    : []
+
+  if (!trackRewards) {
+    const workoutProfile = { ...profile }
+    delete workoutProfile.completedWeeks
+    delete workoutProfile.rewardPoints
+    return {
+      ...workoutProfile,
+      rewardMonth: currentMonth(),
+      monthlyWorkoutDates,
+    }
+  }
+
   if (profile.rewardMonth === currentMonth()) {
     return {
       ...profile,
-      monthlyWorkoutDates: Array.isArray(profile.monthlyWorkoutDates) ? profile.monthlyWorkoutDates : [],
+      monthlyWorkoutDates,
       completedWeeks: Array.isArray(profile.completedWeeks) ? profile.completedWeeks : [],
       rewardPoints: Number.isInteger(profile.rewardPoints) ? profile.rewardPoints : 0,
     }
@@ -213,11 +229,11 @@ function App({ initialProfile, accountEmail, onSignOut, theme, onToggleTheme }) 
   const [selectedCategory, setSelectedCategory] = useState('Cardio')
   const [pastedWorkout, setPastedWorkout] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [profile, setProfile] = useState(() => normalizeRewards(initialProfile))
+  const [profile, setProfile] = useState(() => normalizeRewards(initialProfile, isQuestTheme))
   const [storageError, setStorageError] = useState('')
   const [saving, setSaving] = useState(false)
   const saveQueue = useRef(Promise.resolve())
-  const latestProfile = useRef(normalizeRewards(initialProfile))
+  const latestProfile = useRef(normalizeRewards(initialProfile, isQuestTheme))
   const revision = useRef(0)
   const weeklyWorkouts = profile.weeklyWorkouts || {
   monday: [],
@@ -314,9 +330,8 @@ const workout = weeklyWorkouts[selectedDay] || []
       sessions: 0,
       rewardMonth: currentMonth(),
       monthlyWorkoutDates: [],
-      completedWeeks: [],
-      rewardPoints: 0,
       personalPlanLoaded: false,
+      ...(isQuestTheme ? { completedWeeks: [], rewardPoints: 0 } : {}),
     })
   }
 
@@ -394,12 +409,14 @@ const workout = weeklyWorkouts[selectedDay] || []
     ...(profile.monthlyWorkoutDates || []),
     workoutDate,
   ]))
-  const completedWeeks = profile.completedWeeks || []
+  const completedWeeks = isQuestTheme ? profile.completedWeeks || [] : []
   const currentWeek = weekStart(workoutDate)
-  const completedWorkoutsThisWeek = monthlyWorkoutDates.filter(
-    date => weekStart(date) === currentWeek
-  ).length
-  const earnsPoint = completedWorkoutsThisWeek >= 7 && !completedWeeks.includes(currentWeek)
+  const completedWorkoutsThisWeek = isQuestTheme
+    ? monthlyWorkoutDates.filter(date => weekStart(date) === currentWeek).length
+    : 0
+  const earnsPoint = isQuestTheme &&
+    completedWorkoutsThisWeek >= 7 &&
+    !completedWeeks.includes(currentWeek)
 
   updateProfile({
     weeklyWorkouts: nextWeeklyWorkouts,
@@ -407,8 +424,10 @@ const workout = weeklyWorkouts[selectedDay] || []
     sessions: (profile.sessions || 0) + 1,
     rewardMonth: currentMonth(),
     monthlyWorkoutDates,
-    completedWeeks: earnsPoint ? [...completedWeeks, currentWeek] : completedWeeks,
-    rewardPoints: (profile.rewardPoints || 0) + (earnsPoint ? 1 : 0),
+    ...(isQuestTheme ? {
+      completedWeeks: earnsPoint ? [...completedWeeks, currentWeek] : completedWeeks,
+      rewardPoints: (profile.rewardPoints || 0) + (earnsPoint ? 1 : 0),
+    } : {}),
     workoutHistory: [
       ...(Array.isArray(profile.workoutHistory) ? profile.workoutHistory : []),
       {
@@ -430,15 +449,15 @@ const workout = weeklyWorkouts[selectedDay] || []
           (completed.length / workout.length) * 100
         )
 
-  const rewardPoints = Math.max(0, profile.rewardPoints || 0)
+  const rewardPoints = isQuestTheme ? Math.max(0, profile.rewardPoints || 0) : 0
   const rewardProgress = Math.min(rewardPoints / 4, 1)
   const monthlyWorkoutCount = (profile.monthlyWorkoutDates || []).length
   const totalXp = (profile.sessions || 0) * 100
   const trainerLevel = Math.floor(totalXp / 500) + 1
   const levelXp = totalXp % 500
-  const currentWeekWorkoutCount = (profile.monthlyWorkoutDates || []).filter(
-    date => weekStart(date) === weekStart(localDate())
-  ).length
+  const currentWeekWorkoutCount = isQuestTheme
+    ? (profile.monthlyWorkoutDates || []).filter(date => weekStart(date) === weekStart(localDate())).length
+    : 0
 
 
   const daySelector = (
@@ -603,17 +622,19 @@ const workout = weeklyWorkouts[selectedDay] || []
               <button className="main-button" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Choose Your Quest' : 'Log Workout'}</button>
               {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>{isQuestTheme ? 'Continue Quest' : 'Resume workout'}</button>}
             </section>
-            <section className="reward-card">
-              <div className="reward-copy">
-                <p className="small-text">Progress</p>
-                <h3>{rewardPoints >= 4 ? 'Prize unlocked' : `${rewardPoints} of 4 points`}</h3>
-                <p className="reward-week">This week: {currentWeekWorkoutCount} / 7 workouts</p>
-              </div>
-              <div className="reward-pie" style={{ '--reward-progress': `${rewardProgress * 360}deg` }} role="img" aria-label={`${rewardPoints} of 4 reward points earned this month`}>
-                <strong>{Math.min(rewardPoints, 4)}</strong>
-                <span>/ 4</span>
-              </div>
-            </section>
+            {isQuestTheme && (
+              <section className="reward-card">
+                <div className="reward-copy">
+                  <p className="small-text">Progress</p>
+                  <h3>{rewardPoints >= 4 ? 'Prize unlocked' : `${rewardPoints} of 4 points`}</h3>
+                  <p className="reward-week">This week: {currentWeekWorkoutCount} / 7 workouts</p>
+                </div>
+                <div className="reward-pie" style={{ '--reward-progress': `${rewardProgress * 360}deg` }} role="img" aria-label={`${rewardPoints} of 4 reward points earned this month`}>
+                  <strong>{Math.min(rewardPoints, 4)}</strong>
+                  <span>/ 4</span>
+                </div>
+              </section>
+            )}
           </>
         )}
       </main>

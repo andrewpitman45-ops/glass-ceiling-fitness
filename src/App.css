@@ -216,32 +216,32 @@ button:disabled { cursor: wait; opacity: .6; }
 .entry-hero h1 { letter-spacing: -2px; }
 .hero-copy { max-width: 400px; line-height: 1.55; }
 .brand img { filter: none; }
-.login-card, .goal-card, .workout-card, .stat-card, .reward-card { border-radius: 5px; box-shadow: none; }
+.login-card, .goal-card, .workout-card, .stat-card, .reward-card { border-radius: 22px; box-shadow: 0 10px 28px #32101812; }
 .login-card { padding: clamp(22px, 3vw, 34px); }
-.main-button, .secondary-button, .sign-out, .complete-button, .builder-title button, .exercise button, .category-button, .space-bubble, .profile-choice { border-radius: 4px; box-shadow: none; }
+.main-button, .secondary-button, .sign-out, .complete-button, .builder-title button, .exercise button, .category-button, .space-bubble, .profile-choice { border-radius: 14px; box-shadow: 0 3px 10px #3210180c; }
 .top-bar { margin-bottom: 28px; padding-bottom: 16px; }
 .profile-nav { gap: 6px; align-items: center; }
-.profile-nav button.nav-action { width: auto; max-width: none; min-height: 40px; height: 40px; padding: 8px 13px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+.profile-nav button.nav-action { width: auto; max-width: none; min-height: 44px; height: 44px; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; }
 .welcome { margin-bottom: 20px; }
 .welcome p { letter-spacing: 1.4px; }
 .welcome h2 { font-size: clamp(28px, 3.5vw, 38px); font-weight: 780; letter-spacing: -.8px; }
-.goal-card, .workout-card, .stat-card { padding: 22px; }
+.goal-card, .workout-card, .stat-card { padding: 24px; }
 .goal-card, .workout-card { margin-bottom: 14px; }
 .stats-grid { gap: 12px; margin-bottom: 18px; }
 .stat-card h3 { font-size: 32px; }
-.day-selector { gap: 5px; margin-bottom: 16px; }
-.day-selector button { border-radius: 3px; }
-.profile-form input, .profile-form select, .profile-form textarea, .exercise-inputs input, .nutrition-inputs input, .nutrition-inputs select, .paste-workout { border-radius: 3px; }
+.day-selector { gap: 8px; margin-bottom: 18px; }
+.day-selector button { border-radius: 14px; }
+.profile-form input, .profile-form select, .profile-form textarea, .exercise-inputs input, .nutrition-inputs input, .nutrition-inputs select, .paste-workout { border-radius: 14px; }
 .paste-workout { min-height: 170px; }
 .exercise { border-color: var(--line); }
-.builder-exercise, .active-workout-card, .info-group { border-radius: 3px; padding: 16px; margin-top: 12px; }
-.progress-track, .macro-track { border-radius: 2px; }
-.progress-fill { border-radius: 2px; }
-.nutrition-summary > div, .macro-chart, .weight-chart-wrap { border-radius: 3px; }
-.food-results { border-radius: 3px; }
-.food-results button { border-radius: 2px; }
-.profile-form .client-options label, .client-options label:has(input:checked) { border-radius: 3px; }
-.nutrition-inputs input, .nutrition-inputs select { border-radius: 3px; }
+.builder-exercise, .active-workout-card, .info-group { border-radius: 18px; padding: 18px; margin-top: 14px; }
+.progress-track, .macro-track { border-radius: 999px; }
+.progress-fill { border-radius: inherit; }
+.nutrition-summary > div, .macro-chart, .weight-chart-wrap { border-radius: 18px; }
+.food-results { border-radius: 16px; }
+.food-results button { border-radius: 10px; }
+.profile-form .client-options label, .client-options label:has(input:checked) { border-radius: 14px; }
+.nutrition-inputs input, .nutrition-inputs select { border-radius: 14px; }
 .account-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: min(100%, 480px); }
 .account-header .brand { margin-right: auto; }
 .account-legal-links, .legal-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; }
@@ -253,7 +253,7 @@ button:disabled { cursor: wait; opacity: .6; }
 .legal-shell { min-height: 100svh; padding: 24px clamp(16px, 4vw, 48px) 64px; background: var(--bg); color: var(--text); }
 .legal-header { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .legal-brand { color: var(--text); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-decoration: none; }
-.legal-document { max-width: 900px; margin: 0 auto; padding: clamp(20px, 4vw, 40px); background: var(--panel); border: 1px solid var(--line); border-radius: 5px; }
+.legal-document { max-width: 900px; margin: 0 auto; padding: clamp(20px, 4vw, 40px); background: var(--panel); border: 1px solid var(--line); border-radius: 22px; }
 .legal-document h1 { margin-bottom: 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
 .legal-effective { color: var(--muted); font-size: 13px; margin-bottom: 30px; }
 .legal-section { padding: 18px 0; border-top: 1px solid var(--line); }
@@ -733,4 +733,110 @@ html[data-theme="dark"] .dashboard .day-picker option {
   .quest-badge {
     font-size: 11px;
   }
+}
+
+.dashboard .goal-card,
+.dashboard .workout-card,
+.dashboard .stat-card,
+.dashboard .reward-card,
+.dashboard .day-picker,
+.dashboard .settings-menu-panel {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: 0 8px 24px #32101812;
+}
+
+.dashboard .day-picker label,
+.dashboard .day-picker label strong {
+  color: var(--text);
+}
+
+.dashboard .day-picker label span {
+  color: var(--muted);
+}
+
+.dashboard .day-picker select,
+.dashboard input,
+.dashboard select,
+.dashboard textarea {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 14px;
+}
+
+.dashboard .profile-nav button.nav-action {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 999px;
+  box-shadow: 0 3px 10px #32101812;
+}
+
+.dashboard .profile-nav button.nav-action:hover,
+.dashboard .profile-nav button.nav-action:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.dashboard .builder-exercise,
+.dashboard .active-workout-card,
+.dashboard .info-group,
+.dashboard .nutrition-summary > div,
+.dashboard .macro-chart,
+.dashboard .weight-chart-wrap,
+.dashboard .food-results {
+  color: var(--text);
+  background: var(--panel);
+  border-color: var(--line);
+  border-radius: 18px;
+}
+
+.dashboard.quest-theme .day-picker label,
+.dashboard.quest-theme .day-picker label strong {
+  color: #17233c;
+}
+
+.dashboard.quest-theme .day-picker label span {
+  color: #596781;
+}
+
+.dashboard.quest-theme .day-picker select {
+  color: #17233c;
+  background: #fffefa;
+  border-color: #63718a;
+}
+
+html[data-theme="dark"] .dashboard:not(.quest-theme) .day-picker,
+html[data-theme="dark"] .dashboard:not(.quest-theme) .goal-card,
+html[data-theme="dark"] .dashboard:not(.quest-theme) .workout-card,
+html[data-theme="dark"] .dashboard:not(.quest-theme) .stat-card,
+html[data-theme="dark"] .dashboard:not(.quest-theme) .settings-menu-panel {
+  color: #fff5f5;
+  background: #211417;
+  border-color: #54333a;
+}
+
+html[data-theme="dark"] .dashboard:not(.quest-theme) .day-picker select,
+html[data-theme="dark"] .dashboard:not(.quest-theme) input,
+html[data-theme="dark"] .dashboard:not(.quest-theme) select,
+html[data-theme="dark"] .dashboard:not(.quest-theme) textarea {
+  color-scheme: dark;
+  color: #fff5f5;
+  background: #160d0f;
+  border-color: #69414b;
+}
+
+html[data-theme="dark"] .dashboard:not(.quest-theme) .profile-nav button.nav-action {
+  color: #fff5f5;
+  background: #211417;
+  border-color: #69414b;
+}
+
+html[data-theme="dark"] .dashboard.quest-theme .day-picker select {
+  color-scheme: light;
+  color: #17233c;
+  background: #fffefa;
+  border-color: #63718a;
 }

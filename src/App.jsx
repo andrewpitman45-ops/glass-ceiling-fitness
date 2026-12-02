@@ -1,9 +1,7 @@
-import Friends from './Friends'
 import { lazy, Suspense, useRef, useState } from 'react'
 import './App.css'
 import Brand from './Brand'
 import { parseWorkoutPlanText, mergeWorkoutPlan, cleanWorkoutProfile } from './workoutPlan'
-import CaloriesBurned from './CaloriesBurned'
 import Nutrition from './Nutrition'
 import WeightTracker from './WeightTracker'
 import { ProfileForm } from './Profiles'
@@ -303,7 +301,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   function clearWorkoutData() {
     setMenuOpen(false)
-    if (!window.confirm('Wipe all saved workout plans, workout history, completion, workout progress, and calories-burned logs? Your profile, nutrition, and weight data will be kept. This cannot be undone.')) {
+    if (!window.confirm('Wipe all saved workout plans, workout history, and workout progress? Your profile, nutrition, and weight data will be kept. This cannot be undone.')) {
       return
     }
 
@@ -314,7 +312,6 @@ const workout = weeklyWorkouts[selectedDay] || []
       workoutHistory: [],
       completed: [],
       sessions: 0,
-      caloriesBurned: [],
       rewardMonth: currentMonth(),
       monthlyWorkoutDates: [],
       completedWeeks: [],
@@ -386,27 +383,11 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   function finishWorkout() {
   const finishedWorkout = weeklyWorkouts[selectedDay] || []
-  const workoutCalories = finishedWorkout.reduce(
-    (total, exercise) => total + estimateCalories(exercise, profile.bodyWeight),
-    0
-  )
 
   const nextWeeklyWorkouts = {
     ...weeklyWorkouts,
     [selectedDay]: finishedWorkout,
   }
-
-  // Imported prescriptions have no measured duration/reps for the MET calculator.
-  // Never turn the daily planning range into recorded calories or save a fake 0-calorie log.
-  const nextCaloriesBurned = workoutCalories > 0 ? [
-    ...(profile.caloriesBurned || []),
-    {
-      id: `workout-${localDate()}-${selectedDay}-${(profile.sessions || 0) + 1}`,
-      date: localDate(),
-      activity: `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} workout (calculated estimate)`,
-      calories: workoutCalories,
-    },
-  ] : (profile.caloriesBurned || [])
 
   const workoutDate = localDate()
   const monthlyWorkoutDates = Array.from(new Set([
@@ -424,7 +405,6 @@ const workout = weeklyWorkouts[selectedDay] || []
     weeklyWorkouts: nextWeeklyWorkouts,
     completed: [],
     sessions: (profile.sessions || 0) + 1,
-    caloriesBurned: nextCaloriesBurned,
     rewardMonth: currentMonth(),
     monthlyWorkoutDates,
     completedWeeks: earnsPoint ? [...completedWeeks, currentWeek] : completedWeeks,
@@ -480,8 +460,7 @@ const workout = weeklyWorkouts[selectedDay] || []
       <button className="nav-action" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Quest Log' : 'Log Workout'}</button>
       <button className="nav-action" onClick={() => setScreen('nutrition')}>Log Food</button>
       <button className="nav-action" onClick={() => setScreen('weight')}>Progress</button>
-      <button className="nav-action" onClick={() => setScreen('dex')}>Fitness Dex</button>
-      <button className="nav-action" onClick={() => setScreen('friends')}>Friends</button>
+      {isQuestTheme && <button className="nav-action" onClick={() => setScreen('dex')}>Fitness Dex</button>}
       <button className="nav-action" onClick={() => setScreen('profile')}>Profile</button>
       <div className="settings-menu">
         <button
@@ -496,7 +475,6 @@ const workout = weeklyWorkouts[selectedDay] || []
         {menuOpen && (
           <div className="settings-menu-panel" id="settings-menu-panel">
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('home') }}>Dashboard</button>
-            <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('calories') }}>Calories</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('info') }}>Exercise guide</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); onToggleTheme() }}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
             <button className="settings-menu-item danger" type="button" disabled={saving} onClick={clearWorkoutData}>Wipe saved workouts</button>
@@ -513,7 +491,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   )
   const notice = <>{saving && <p className="welcome" role="status">Saving changes...</p>}{storageError && <div className="storage-error" role="alert">{storageError} <button className="secondary-button" disabled={saving} onClick={() => updateProfile({})}>Retry save</button></div>}</>
 
-  if (screen === 'dex') {
+  if (screen === 'dex' && isQuestTheme) {
     return (
       <main className={dashboardClass}>
         <header className="top-bar"><Brand />{navigation}</header>
@@ -526,30 +504,12 @@ const workout = weeklyWorkouts[selectedDay] || []
     )
   }
 
-  if (screen === 'friends') {
-    return <main className={dashboardClass}>
-      <header className="top-bar"><Brand />{navigation}</header>
-      <Friends userId={profile.id} />
-      <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
-    </main>
-  }
-
   if (screen === 'nutrition') {
     return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
       <section className="welcome"><p>Nutrition</p><h2>Log Food</h2></section>
       <Nutrition key={profile.id} profile={profile} onSave={updateProfile} />
-      <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
-    </main>
-  }
-
-  if (screen === 'calories') {
-    return <main className={dashboardClass}>
-      <header className="top-bar"><Brand />{navigation}</header>
-      {notice}
-      <section className="welcome"><p>Activity</p><h2>Calories</h2></section>
-      <CaloriesBurned key={profile.id} profile={profile} onSave={updateProfile} />
       <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
     </main>
   }

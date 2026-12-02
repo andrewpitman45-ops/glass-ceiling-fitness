@@ -20,15 +20,11 @@ const legalPages = {
         'Workout plans, calorie estimates, nutrition information, exercise recommendations, progress calculations, and similar information may contain inaccuracies and should be treated as estimates where applicable.',
         'Individual results vary. You\'re With Us Fitness does not guarantee weight loss, muscle gain, fitness improvements, health outcomes, or other specific results.',
       ]],
-      ['5. User content and photos', [
-        'You retain ownership of photos, captions, profile information, workout information, and other content you submit (“User Content”). You grant You\'re With Us Fitness a limited license to store, process, transmit, and display User Content only as reasonably necessary to operate and provide the Service.',
+      ['5. User content', [
+        'You retain ownership of profile information, workout information, food logs, weight entries, and other content you submit (“User Content”). You grant You\'re With Us Fitness a limited license to store, process, and display User Content only as reasonably necessary to operate and provide the Service.',
         'You are responsible for content you upload and must have the necessary rights and permissions to share it. Do not upload unlawful, threatening, abusive, sexually exploitative, malicious, fraudulent, or privacy- or intellectual-property-infringing content.',
       ]],
-      ['6. Friends and private sharing', [
-        'Some features let users connect and privately share content. The Service uses technical measures to restrict private content according to its intended permissions, but no online service or storage system can guarantee absolute security.',
-        'Do not upload information or photographs you are unwilling to store electronically.',
-      ]],
-      ['7. Acceptable use', [
+      ['6. Acceptable use', [
         'Do not attempt unauthorized access; scrape, probe, attack, overload, spam, or interfere with the Service; circumvent security or usage limits; upload malware; abuse the Service with automation; impersonate another person; or use the Service unlawfully. Accounts that violate these requirements may be restricted or terminated.',
       ]],
       ['8. Artificial intelligence', [
@@ -85,19 +81,18 @@ const legalPages = {
     sections: [
       ['Information you provide', [
         'Account registration uses your email address and authentication data. Your profile may include your name, fitness goal, selected pathway, and body weight.',
-        'The app stores fitness and wellness information you choose to enter, such as workouts, workout history, calorie-burn and food logs, nutrition notes, and weight entries. If you use social features, it also processes friend requests, directory name details, photo uploads, and captions.',
+        'The app stores fitness and wellness information you choose to enter, such as workouts, workout history, food logs, nutrition notes, and weight entries.',
       ]],
       ['How information is used', [
-        'Information is used to authenticate your account, display and save your profile and logs, calculate estimates, provide friend and photo features you request, and operate and protect the Service.',
+        'Information is used to authenticate your account, display and save your profile and logs, calculate estimates, and operate and protect the Service.',
         'Food searches send the search term to Open Food Facts to return matching food products. Do not enter sensitive personal information in a food search.',
       ]],
       ['Service providers and sharing', [
-        'Account authentication, database storage, and photo storage are provided through Supabase. When you use food search, the search is sent to Open Food Facts. These providers process information as needed to provide their services and may have separate privacy terms.',
-        'Friend content is shared with the users and for the purposes shown by the relevant friend feature. We do not sell personal information. We do not share profile or health-related entries with friends unless you choose to use a sharing feature for that content.',
+        'Account authentication and database storage are provided through Supabase. When you use food search, the search is sent to Open Food Facts. These providers process information as needed to provide their services and may have separate privacy terms.',
+        'We do not sell personal information or share profile or health-related entries with other users.',
       ]],
       ['Retention and deletion', [
         'Information is retained in your account while it is used to provide the Service. To request deletion of your account or saved information, email Andrewpitman46@outlook.com from your account email. Some records may remain temporarily in backups or be retained where required by law.',
-        'Deleting an account may not automatically remove separately stored uploaded files; contact us to request removal of associated content.',
       ]],
       ['Security', [
         'The Service uses account-based access controls and provider security features. No online transmission or storage system can be guaranteed completely secure. Use a unique password and avoid uploading information you would not want stored online.',

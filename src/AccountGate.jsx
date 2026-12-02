@@ -25,7 +25,6 @@ function resetWorkoutData(profile) {
     ...profile,
     weeklyWorkouts: { ...EMPTY_WEEKLY_WORKOUTS },
     workoutHistory: [],
-    caloriesBurned: [],
     completed: [],
     workoutResetVersion: WORKOUT_RESET_VERSION,
   }
@@ -328,7 +327,6 @@ function Member({ user, onSignOut, theme, onToggleTheme }) {
       },
 
       workoutHistory: [],
-      caloriesBurned: [],
       completed: [],
       rewardMonth: new Date().toISOString().slice(0, 7),
       monthlyWorkoutDates: [],

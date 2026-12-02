@@ -18,6 +18,51 @@
   box-shadow: 0 3px 0 #24496b20;
 }
 
+.pokemon-theme .pokemon-dex-heading h1 {
+  color: #152b46;
+}
+
+.pokemon-collection-progress {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 14px;
+  border: 2px solid #24496b;
+  border-radius: 13px;
+  background: #eef7ff;
+}
+
+.pokemon-collection-progress p {
+  margin: 0;
+  color: var(--pokemon-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pokemon-progress-track {
+  height: 14px;
+  overflow: hidden;
+  border: 2px solid #24496b;
+  border-radius: 999px;
+  background: #dce8f1;
+}
+
+.pokemon-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #e4b934;
+}
+
+.pokemon-announcement {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border: 2px solid #8a6900;
+  border-radius: 12px;
+  background: #fff3bd;
+  color: #493900;
+  font-weight: 800;
+}
+
 .pokemon-dex-heading {
   display: flex;
   align-items: flex-end;
@@ -131,6 +176,23 @@
   box-shadow: 0 7px 0 #1d2b4524;
 }
 
+.pokemon-card.is-unlocked {
+  border-top-color: #c52d39;
+}
+
+.pokemon-card.is-locked {
+  border-style: dashed;
+  border-color: #8290a6;
+  background: #f7f9fc;
+  box-shadow: none;
+}
+
+.pokemon-card.is-locked:hover {
+  transform: none;
+  border-color: #526b82;
+  box-shadow: none;
+}
+
 .pokemon-theme .pokemon-card:hover {
   transform: none;
   border-color: #164f8f;
@@ -173,6 +235,15 @@
   filter: drop-shadow(0 4px 0 #1d2b4520);
 }
 
+.pokemon-card.is-locked .pokemon-card-art {
+  background: linear-gradient(145deg, #e8edf2, #f3f5f8);
+}
+
+.pokemon-card.is-locked .pokemon-card-art img,
+.pokemon-detail.is-locked .pokemon-detail-art img {
+  filter: brightness(0) opacity(.24);
+}
+
 .pokemon-card > strong {
   overflow: hidden;
   margin: 3px 0 8px;
@@ -180,6 +251,19 @@
   font-weight: 900;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.pokemon-card.is-locked > strong,
+.pokemon-card-hint {
+  color: var(--pokemon-muted);
+}
+
+.pokemon-card-hint {
+  min-height: 30px;
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .pokemon-types {
@@ -247,6 +331,14 @@
   box-shadow: 0 5px 0 #1d2b4524;
 }
 
+.pokemon-detail.is-unlocked {
+  border-top: 5px solid #c52d39;
+}
+
+.pokemon-detail.is-locked {
+  border-style: dashed;
+}
+
 .pokemon-detail-art {
   min-height: 260px;
   border-radius: 18px;
@@ -263,6 +355,65 @@
   margin: 0 0 13px;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 900;
+}
+
+.pokemon-earned-note {
+  margin-top: 16px;
+  color: #286a46;
+  font-weight: 800;
+}
+
+.pokemon-unlock {
+  max-width: 440px;
+  margin-top: 18px;
+  padding: 16px;
+  border: 2px solid #24496b;
+  border-radius: 13px;
+  background: #eef7ff;
+}
+
+.pokemon-unlock > p:first-child {
+  margin: 0 0 16px;
+  line-height: 1.55;
+}
+
+.pokemon-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 7px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pokemon-progress-label span {
+  white-space: nowrap;
+}
+
+.pokemon-theme .pokemon-count {
+  border-color: #24496b;
+  border-radius: 13px;
+}
+
+.pokemon-theme .pokemon-card,
+.pokemon-theme .pokemon-detail,
+.pokemon-theme .pokemon-filters input,
+.pokemon-theme .pokemon-filters select,
+.pokemon-theme .pokemon-back {
+  border-radius: 13px;
+}
+
+.pokemon-theme .pokemon-card:focus-visible,
+.pokemon-theme .pokemon-back:focus-visible {
+  outline-color: #9a6d00;
+}
+
+.pokemon-theme *,
+.pokemon-theme *::before,
+.pokemon-theme *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
 }
 
 @media (max-width: 650px) {

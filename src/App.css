@@ -1097,6 +1097,87 @@ html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options sma
   color: #152b46;
 }
 
+.pokemon-field-card {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr);
+  max-width: 1040px;
+  min-height: 260px;
+  overflow: hidden;
+  margin: 0 auto 20px;
+  border: 3px solid #24496b;
+  border-radius: 17px;
+  background: #fffefa;
+  box-shadow: 0 4px 0 #24496b22;
+}
+
+.pokemon-field-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.pokemon-wordmark {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 0 14px;
+}
+
+.pokemon-field-eyebrow {
+  margin: 0 0 5px;
+  color: #164f8f;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.pokemon-field-copy h3 {
+  margin: 0 0 8px;
+  color: #152b46;
+  font-size: clamp(21px, 3vw, 28px);
+}
+
+.pokemon-field-copy > p:not(.pokemon-field-eyebrow) {
+  max-width: 390px;
+  margin: 0 0 16px;
+  color: #425a72;
+  line-height: 1.55;
+}
+
+.pokemon-field-copy .secondary-button {
+  min-height: 44px;
+}
+
+.pokemon-field-art {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background: #cce9ff;
+}
+
+.pokemon-meadow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.pokemon-field-ball {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #fffefa;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px #152b4660;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dashboard.pokemon-theme *,
   .dashboard.pokemon-theme *::before,
@@ -1104,5 +1185,22 @@ html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options sma
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  @media (max-width: 680px) {
+    .pokemon-field-card {
+      grid-template-columns: 1fr;
+    }
+
+    .pokemon-field-art {
+      grid-row: 1;
+      min-height: 190px;
+      max-height: 245px;
+    }
+
+    .pokemon-meadow {
+      min-height: 190px;
+      max-height: 245px;
+    }
   }
 }

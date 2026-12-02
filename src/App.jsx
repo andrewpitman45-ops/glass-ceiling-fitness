@@ -493,7 +493,7 @@ const workout = weeklyWorkouts[selectedDay] || []
         </button>
         {menuOpen && (
           <div className="settings-menu-panel" id="settings-menu-panel">
-            <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('builder') }}>{isQuestTheme ? 'Quest Log' : 'Log Workout'}</button>
+            <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('builder') }}>{isQuestTheme ? 'Plan Workout' : 'Log Workout'}</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); setScreen('info') }}>Exercise guide</button>
             <button className="settings-menu-item" type="button" onClick={() => { setMenuOpen(false); onToggleTheme() }}>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</button>
             <button className="settings-menu-item danger" type="button" disabled={saving} onClick={clearWorkoutData}>Wipe saved workouts</button>
@@ -516,7 +516,7 @@ const workout = weeklyWorkouts[selectedDay] || []
         <header className="top-bar"><Brand />{navigation}</header>
         {notice}
         <Suspense fallback={<p role="status">Loading your Pokédex…</p>}>
-          <PokemonDex />
+          <PokemonDex userId={profile.id} />
         </Suspense>
         <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
       </main>
@@ -585,6 +585,21 @@ const workout = weeklyWorkouts[selectedDay] || []
         ) : (
           <>
             {isQuestTheme && (
+              <section className="pokemon-field-card" aria-labelledby="pokemon-field-title">
+                <div className="pokemon-field-copy">
+                  <img className="pokemon-wordmark" src="/pokemon-dex/pokemon-wordmark.png" alt="Pokémon" />
+                  <p className="pokemon-field-eyebrow">TRAINER DASHBOARD</p>
+                  <h3 id="pokemon-field-title">One step at a time.</h3>
+                  <p>Choose today’s workout. Complete activities in the app to earn Pokémon for your Pokédex.</p>
+                  <button className="secondary-button" type="button" onClick={() => setScreen('dex')}>View Pokédex</button>
+                </div>
+                <div className="pokemon-field-art">
+                  <img className="pokemon-meadow" src="/pokemon-dex/mareep-meadow.png" alt="A sunny meadow filled with Mareep, with Ampharos standing in the distance." />
+                  <img className="pokemon-field-ball" src="/pokemon-dex/pokeball.webp" alt="" />
+                </div>
+              </section>
+            )}
+            {isQuestTheme && (
               <section className="quest-profile" aria-labelledby="quest-profile-title">
                 <div className="quest-profile-heading">
                   <div>
@@ -598,9 +613,9 @@ const workout = weeklyWorkouts[selectedDay] || []
                   <div className="quest-xp-fill" style={{ width: `${levelXp / 5}%` }} />
                 </div>
                 <div className="quest-badges" aria-label="Achievement badges">
-                  <span className={`quest-badge${profile.sessions > 0 ? ' earned' : ''}`} aria-label={profile.sessions > 0 ? 'Unlocked: First Quest' : 'Locked: First Quest'}><span aria-hidden="true">★</span> First Quest</span>
-                  <span className={`quest-badge${currentWeekWorkoutCount >= 3 ? ' earned' : ''}`} aria-label={currentWeekWorkoutCount >= 3 ? 'Unlocked: Momentum' : 'Locked: Momentum'}><span aria-hidden="true">◆</span> Momentum</span>
-                  <span className={`quest-badge${(profile.completedWeeks || []).length > 0 ? ' earned' : ''}`} aria-label={(profile.completedWeeks || []).length > 0 ? 'Unlocked: Weekly Champion' : 'Locked: Weekly Champion'}><span aria-hidden="true">✦</span> Weekly Champion</span>
+                  <span className={`quest-badge${profile.sessions > 0 ? ' earned' : ''}`} aria-label={profile.sessions > 0 ? 'Earned: First Workout' : 'Not earned: First Workout'}><span aria-hidden="true">★</span> First Workout</span>
+                  <span className={`quest-badge${currentWeekWorkoutCount >= 3 ? ' earned' : ''}`} aria-label={currentWeekWorkoutCount >= 3 ? 'Earned: 3 workouts this week' : 'Goal: 3 workouts this week'}><span aria-hidden="true">◆</span> 3 this week</span>
+                  <span className={`quest-badge${(profile.completedWeeks || []).length > 0 ? ' earned' : ''}`} aria-label={(profile.completedWeeks || []).length > 0 ? 'Earned: Full Workout Week' : 'Goal: Full Workout Week'}><span aria-hidden="true">✦</span> Full Week</span>
                 </div>
               </section>
             )}
@@ -625,7 +640,7 @@ const workout = weeklyWorkouts[selectedDay] || []
             {isQuestTheme && (
               <section className="reward-card">
                 <div className="reward-copy">
-                  <p className="small-text">Progress</p>
+                  <p className="small-text">Trainer rewards</p>
                   <h3>{rewardPoints >= 4 ? 'Prize unlocked' : `${rewardPoints} of 4 points`}</h3>
                   <p className="reward-week">This week: {currentWeekWorkoutCount} / 7 workouts</p>
                 </div>
@@ -896,7 +911,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 setScreen('workout')
               }
             >
-              {isQuestTheme ? 'Start Quest' : 'Start Workout'}
+              Start Workout
             </button>
 
           )}
@@ -937,11 +952,11 @@ const workout = weeklyWorkouts[selectedDay] || []
 
             <div>
               <p className="small-text">
-                {isQuestTheme ? 'Quest Progress' : 'Workout Progress'}
+                Workout Progress
               </p>
 
               <h3>
-                {progress}% {isQuestTheme ? 'Quest Complete' : 'Complete'}
+                {progress}% Complete
               </h3>
             </div>
 
@@ -1033,7 +1048,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 className="main-button"
                 onClick={finishWorkout}
               >
-                {isQuestTheme ? 'Complete Quest' : 'Finish Workout'}
+                Finish Workout
               </button>
 
             )}

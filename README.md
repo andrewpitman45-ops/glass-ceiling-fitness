@@ -61,3 +61,12 @@ syncs existing workout and nutrition totals without resetting member profiles.
 Completed workouts are recorded additively so strength-based unlocks can use
 weights from finished sessions. The app syncs on Dex visits and uses Supabase
 Realtime plus focus refreshes to keep progress current across devices.
+
+## Pokémon Pokédex
+
+Apply `supabase/migrations/20261202_pokemon_dex.sql` after the Fitness Dex
+migrations and before deploying Brian's trainer dashboard. Pokémon are unlocked
+from activity already recorded in his profile: completed workouts, food entries,
+lift weights from finished workouts, and full 7-workout weeks. Earned entries
+remain in his account Pokédex; the app syncs new unlocks when profile activity is
+saved and displays them in realtime when the Pokédex is open.

@@ -51,3 +51,13 @@ show an explicitly labeled weight-based portion; no household size is guessed.
 To retain these options when refreshing the catalog, also extract `food_portion.csv`
 and `measure_unit.csv` into `.fdc-import/`, then run
 `node scripts/import-usda-portions.mjs .fdc-import` after the main importer and before building.
+
+## Fitness Dex
+
+Apply `supabase/migrations/20261202_fitness_dex.sql` to the connected Supabase
+project before deploying the Fitness Dex UI. The migration seeds 20 original
+creatures, adds private per-account progress and unique milestone claims, and
+syncs existing workout and nutrition totals without resetting member profiles.
+Completed workouts are recorded additively so strength-based unlocks can use
+weights from finished sessions. The app syncs on Dex visits and uses Supabase
+Realtime plus focus refreshes to keep progress current across devices.

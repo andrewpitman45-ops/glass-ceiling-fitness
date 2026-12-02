@@ -1,5 +1,5 @@
 import Friends from './Friends'
-import { useRef, useState } from 'react'
+import { lazy, Suspense, useRef, useState } from 'react'
 import './App.css'
 import Brand from './Brand'
 import { parseWorkoutPlanText, mergeWorkoutPlan, cleanWorkoutProfile } from './workoutPlan'
@@ -9,67 +9,7 @@ import WeightTracker from './WeightTracker'
 import { ProfileForm } from './Profiles'
 import { supabase } from './supabase'
 
-// Your personal plan. These are estimated DAILY ranges, not measured calories.
-// The plan is imported only when you click the button; it does not reset history.
-const PERSONAL_DAY_DETAILS = {
-  monday: { title: 'Upper body', low: 350, high: 500 },
-  tuesday: { title: 'Run + abs', low: 325, high: 475 },
-  wednesday: { title: 'Legs at YMCA', low: 400, high: 550 },
-  thursday: { title: 'Recovery + abs', low: 225, high: 325 },
-  friday: { title: 'Upper body + light legs', low: 400, high: 550 },
-  saturday: { title: 'Cardio + abs', low: 325, high: 425 },
-  sunday: { title: 'Rest', low: 0, high: 0 },
-}
-
-const PERSONAL_WORKOUT_PLAN = {
-  monday: [
-    ['Dumbbell bench press', '3 × 8–12 — 35–40 lb'],
-    ['One-arm row', '3 × 10–12/side — 40 lb'],
-    ['Shoulder press', '3 × 8–12 — 30–35 lb'],
-    ['Curls', '2 × 10–15 — 30 lb, or lighter if swinging'],
-    ['Triceps extension', '2 × 10–15 — one 30 lb dumbbell, both hands'],
-    ['Push-ups', '2 sets — stop with 2–3 clean reps remaining'],
-    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
-  ],
-  tuesday: [
-    ['Run/jog', '30 minutes'],
-    ['Hanging knee/leg raises', '3 × 25'],
-    ['Sit-ups', '3 sets — reps not specified; edit as needed'],
-    ['Side plank', '2 × 20–40 seconds/side'],
-    ['Push-ups', '2 sets — reps not specified; edit as needed'],
-  ],
-  wednesday: [
-    ['Leg press', '3 × 8–12 — 190 lb'],
-    ['Dumbbell Romanian deadlift', '3 × 8–12 — 30–40 lb per hand'],
-    ['Seated leg curl', '3 × 10–15 — 75 lb'],
-    ['Leg extension', '2 × 10–15 — 65 lb'],
-    ['Hip abductor', '2 × 15–20 — 85 lb'],
-    ['Calf raises', '3 × 15–20 — body weight'],
-    ['Chest press', '2 sets — stop with 2–3 clean reps remaining'],
-    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
-  ],
-  thursday: [
-    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
-    ['Sit-ups', '3 × max clean reps'],
-  ],
-  friday: [
-    ['Pull-ups', '3 × 5–10 — assisted as needed'],
-    ['Dumbbell bench press', '3 × 8–12 — 35–40 lb'],
-    ['One-arm row', '3 × 10–12/side — 40 lb'],
-    ['Goblet squat', '2 × 10–15 — one 30–40 lb dumbbell at chest'],
-    ['Dumbbell Romanian deadlift', '2 × 10–12 — 30–40 lb per hand'],
-    ['Lateral raises', '2 × 12–20 — 10–20 lb'],
-    ['Sit-ups', '3 × max clean reps'],
-    ['Brisk walk', '30 minutes — 3.8 mph, 6% incline'],
-  ],
-  saturday: [
-    ['Incline treadmill walk', '30 minutes — 3.8 mph, 8% incline'],
-    ['Hanging knee/leg raises', '3 × 8–15'],
-    ['Flutter kicks', '2 × 20–40 seconds'],
-    ['Side bends', '2 × 12–15/side — one 30 lb dumbbell'],
-  ],
-  sunday: [],
-}
+const FitnessDex = lazy(() => import('./FitnessDex'))
 
 const EMPTY_WEEKLY_WORKOUTS = {
   monday: [],
@@ -81,19 +21,6 @@ const EMPTY_WEEKLY_WORKOUTS = {
   sunday: [],
   extra: [],
 }
-
-function personalWorkoutItems() {
-  return Object.fromEntries(Object.entries(PERSONAL_WORKOUT_PLAN).map(([day, items]) => [
-    day,
-    items.map(([name, prescription]) => ({
-      name, prescription, dayTitle: PERSONAL_DAY_DETAILS[day].title,
-      session: '', notes: '', sets: '', reps: '', weight: '',
-    })),
-  ]))
-}
-
-const PERSONAL_WEEKLY_LOW = Object.values(PERSONAL_DAY_DETAILS).reduce((sum, day) => sum + day.low, 0)
-const PERSONAL_WEEKLY_HIGH = Object.values(PERSONAL_DAY_DETAILS).reduce((sum, day) => sum + day.high, 0)
 
 const exerciseLibrary = {
   Cardio: [
@@ -278,7 +205,9 @@ function normalizeRewards(profile) {
   }
 }
 
-function App({ initialProfile, onSignOut, theme, onToggleTheme }) {
+function App({ initialProfile, accountEmail, onSignOut, theme, onToggleTheme }) {
+  const isQuestTheme = accountEmail?.trim().toLowerCase() === 'bzarinetchi@gmail.com'
+  const dashboardClass = isQuestTheme ? 'dashboard quest-theme' : 'dashboard'
   const [screen, setScreen] = useState('home')
   const [selectedDay, setSelectedDay] = useState(() =>
     ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][new Date().getDay()]
@@ -341,15 +270,6 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   function setCompleted(next) {
     updateProfile({ completed: next })
-  }
-
-  function loadPersonalWorkoutPlan() {
-    const hasExisting = Object.values(weeklyWorkouts).some(items => items.length > 0)
-    if (hasExisting && !window.confirm('Add missing exercises from your personal plan? Existing exercises and workout history will be kept.')) return
-    // mergeWorkoutPlan adds only missing name/session combinations, never replaces existing ones.
-    const nextWeeklyWorkouts = mergeWorkoutPlan(weeklyWorkouts, personalWorkoutItems())
-    updateProfile({ weeklyWorkouts: nextWeeklyWorkouts, personalPlanLoaded: true })
-    setScreen('home')
   }
 
   function importWorkoutPlan() {
@@ -509,6 +429,15 @@ const workout = weeklyWorkouts[selectedDay] || []
     monthlyWorkoutDates,
     completedWeeks: earnsPoint ? [...completedWeeks, currentWeek] : completedWeeks,
     rewardPoints: (profile.rewardPoints || 0) + (earnsPoint ? 1 : 0),
+    workoutHistory: [
+      ...(Array.isArray(profile.workoutHistory) ? profile.workoutHistory : []),
+      {
+        id: `workout-${workoutDate}-${(profile.sessions || 0) + 1}`,
+        date: workoutDate,
+        day: selectedDay,
+        exercises: finishedWorkout.map(({ name, weight }) => ({ name, weight })),
+      },
+    ],
   })
 
   setScreen('home')
@@ -524,6 +453,9 @@ const workout = weeklyWorkouts[selectedDay] || []
   const rewardPoints = Math.max(0, profile.rewardPoints || 0)
   const rewardProgress = Math.min(rewardPoints / 4, 1)
   const monthlyWorkoutCount = (profile.monthlyWorkoutDates || []).length
+  const totalXp = (profile.sessions || 0) * 100
+  const trainerLevel = Math.floor(totalXp / 500) + 1
+  const levelXp = totalXp % 500
   const currentWeekWorkoutCount = (profile.monthlyWorkoutDates || []).filter(
     date => weekStart(date) === weekStart(localDate())
   ).length
@@ -545,9 +477,10 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   const navigation = (
     <nav className="profile-nav" aria-label="Profile navigation">
-      <button className="nav-action" onClick={() => setScreen('builder')}>Log Workout</button>
+      <button className="nav-action" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Quest Log' : 'Log Workout'}</button>
       <button className="nav-action" onClick={() => setScreen('nutrition')}>Log Food</button>
       <button className="nav-action" onClick={() => setScreen('weight')}>Progress</button>
+      <button className="nav-action" onClick={() => setScreen('dex')}>Fitness Dex</button>
       <button className="nav-action" onClick={() => setScreen('friends')}>Friends</button>
       <button className="nav-action" onClick={() => setScreen('profile')}>Profile</button>
       <div className="settings-menu">
@@ -580,8 +513,21 @@ const workout = weeklyWorkouts[selectedDay] || []
   )
   const notice = <>{saving && <p className="welcome" role="status">Saving changes...</p>}{storageError && <div className="storage-error" role="alert">{storageError} <button className="secondary-button" disabled={saving} onClick={() => updateProfile({})}>Retry save</button></div>}</>
 
+  if (screen === 'dex') {
+    return (
+      <main className={dashboardClass}>
+        <header className="top-bar"><Brand />{navigation}</header>
+        {notice}
+        <Suspense fallback={<p role="status">Loading your Fitness Dex…</p>}>
+          <FitnessDex userId={profile.id} />
+        </Suspense>
+        <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
+      </main>
+    )
+  }
+
   if (screen === 'friends') {
-    return <main className="dashboard">
+    return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       <Friends userId={profile.id} />
       <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
@@ -589,7 +535,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   }
 
   if (screen === 'nutrition') {
-    return <main className="dashboard">
+    return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
       <section className="welcome"><p>Nutrition</p><h2>Log Food</h2></section>
@@ -599,7 +545,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   }
 
   if (screen === 'calories') {
-    return <main className="dashboard">
+    return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
       <section className="welcome"><p>Activity</p><h2>Calories</h2></section>
@@ -609,7 +555,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   }
 
   if (screen === 'weight') {
-    return <main className="dashboard">
+    return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
       <section className="welcome"><p>Progress</p><h2>Weight</h2></section>
@@ -619,7 +565,7 @@ const workout = weeklyWorkouts[selectedDay] || []
   }
 
   if (screen === 'info') {
-    return <main className="dashboard">
+    return <main className={dashboardClass}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
       <section className="welcome"><p>Workout Info</p><h2>Exercise guide</h2></section>
@@ -645,13 +591,13 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   if (screen === 'home' || screen === 'profile') {
     return (
-      <main className="dashboard">
+      <main className={dashboardClass}>
         <header className="top-bar">
           <Brand />
           {navigation}
         </header>
         {notice}
-        <section className="welcome"><p>You're With Us Fitness</p><h2>Dashboard</h2></section>
+        <section className="welcome"><p>{isQuestTheme ? 'Your adventure starts here' : "You're With Us Fitness"}</p><h2>{isQuestTheme ? 'Trainer Hub' : 'Dashboard'}</h2></section>
         {screen === 'profile' ? (
           <section className="workout-card settings-card">
             <h3>Edit profile</h3>
@@ -659,29 +605,43 @@ const workout = weeklyWorkouts[selectedDay] || []
           </section>
         ) : (
           <>
+            {isQuestTheme && (
+              <section className="quest-profile" aria-labelledby="quest-profile-title">
+                <div className="quest-profile-heading">
+                  <div>
+                    <p className="quest-eyebrow">TRAINER PROFILE</p>
+                    <h3 id="quest-profile-title">{profile.name || 'Adventurer'}</h3>
+                  </div>
+                  <span className="quest-level">LEVEL {trainerLevel}</span>
+                </div>
+                <div className="quest-xp-labels"><span>{totalXp} XP</span><span>{levelXp} / 500 XP to next level</span></div>
+                <div className="quest-xp-track" role="progressbar" aria-label="Experience to next level" aria-valuenow={levelXp} aria-valuemin={0} aria-valuemax={500}>
+                  <div className="quest-xp-fill" style={{ width: `${levelXp / 5}%` }} />
+                </div>
+                <div className="quest-badges" aria-label="Achievement badges">
+                  <span className={`quest-badge${profile.sessions > 0 ? ' earned' : ''}`} aria-label={profile.sessions > 0 ? 'Unlocked: First Quest' : 'Locked: First Quest'}><span aria-hidden="true">★</span> First Quest</span>
+                  <span className={`quest-badge${currentWeekWorkoutCount >= 3 ? ' earned' : ''}`} aria-label={currentWeekWorkoutCount >= 3 ? 'Unlocked: Momentum' : 'Locked: Momentum'}><span aria-hidden="true">◆</span> Momentum</span>
+                  <span className={`quest-badge${(profile.completedWeeks || []).length > 0 ? ' earned' : ''}`} aria-label={(profile.completedWeeks || []).length > 0 ? 'Unlocked: Weekly Champion' : 'Locked: Weekly Champion'}><span aria-hidden="true">✦</span> Weekly Champion</span>
+                </div>
+              </section>
+            )}
             {daySelector}
-            <section className="workout-card">
-              <h3>My Weekly Workout Plan</h3>
-              <p>Estimated exercise calories today: <strong>{PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal</strong></p>
-              <p>Estimated weekly total: <strong>{PERSONAL_WEEKLY_LOW.toLocaleString()}–{PERSONAL_WEEKLY_HIGH.toLocaleString()} cal</strong></p>
-              <p className="small-text">These are planning estimates, not calories you have burned. Recorded activity remains separate.</p>
-              <button className="secondary-button" type="button" disabled={saving} onClick={loadPersonalWorkoutPlan}>Load My Weekly Plan</button>
-            </section>
             <div className="stats-grid">
               <section className="stat-card"><p>Workouts this month</p><h3>{monthlyWorkoutCount}</h3></section>
               <section className="stat-card"><p>Exercises scheduled</p><h3>{workout.length}</h3></section>
             </div>
-            <p className="small-text selected-day-label">{selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)}</p>
+            <p className="small-text selected-day-label">{isQuestTheme ? `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Quest` : selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)}</p>
             <section className="workout-card">
               {workout[0]?.dayTitle && <h3>{workout[0].dayTitle}</h3>}
+              {isQuestTheme && workout.length === 0 && <h3>Ready for a new quest?</h3>}
               {selectedDay === 'sunday' && workout.length === 0 && <p>Rest day — optional relaxed walk. No required workout.</p>}
               {workout.map((item, index) => <div key={index}>
                 {item.session && item.session !== workout[index - 1]?.session && <h4>{item.session}</h4>}
                 <p><strong>{item.name}</strong>{item.prescription && ' — ' + item.prescription}</p>
                 {item.notes && <p style={{ whiteSpace: 'pre-line' }}>{item.notes}</p>}
               </div>)}
-              <button className="main-button" onClick={() => setScreen('builder')}>Log Workout</button>
-              {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>Resume workout</button>}
+              <button className="main-button" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Choose Your Quest' : 'Log Workout'}</button>
+              {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>{isQuestTheme ? 'Continue Quest' : 'Resume workout'}</button>}
             </section>
             <section className="reward-card">
               <div className="reward-copy">
@@ -702,7 +662,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   if (screen === 'builder') {
     return (
-      <div className="dashboard">
+      <div className={dashboardClass}>
 
         <header className="top-bar">
 
@@ -718,7 +678,7 @@ const workout = weeklyWorkouts[selectedDay] || []
           <p>Workout Builder</p>
 
           <h2>
-            Build {selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Workout
+            {isQuestTheme ? `Build ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Quest` : `Build ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Workout`}
           </h2>
 
         </section>
@@ -727,7 +687,6 @@ const workout = weeklyWorkouts[selectedDay] || []
 
         <section className="workout-card">
           <p className="small-text">Paste a workout plan</p>
-          <p className="small-text">Personal plan estimate for {selectedDay}: {PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal (full day, not per exercise).</p>
           <h3>Paste a plan</h3>
           <textarea
             className="paste-workout"
@@ -956,7 +915,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 setScreen('workout')
               }
             >
-              Start Workout
+              {isQuestTheme ? 'Start Quest' : 'Start Workout'}
             </button>
 
           )}
@@ -969,7 +928,7 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   if (screen === 'workout') {
     return (
-      <div className="dashboard">
+      <div className={dashboardClass}>
 
         <header className="top-bar">
 
@@ -991,18 +950,17 @@ const workout = weeklyWorkouts[selectedDay] || []
 
         {daySelector}
 
-        <p className="small-text">Estimated full-day exercise calories: {PERSONAL_DAY_DETAILS[selectedDay]?.low ?? 0}–{PERSONAL_DAY_DETAILS[selectedDay]?.high ?? 0} cal. This is not a recorded burn.</p>
         <section className="goal-card">
 
           <div className="goal-header">
 
             <div>
               <p className="small-text">
-                Workout Progress
+                {isQuestTheme ? 'Quest Progress' : 'Workout Progress'}
               </p>
 
               <h3>
-                {progress}% Complete
+                {progress}% {isQuestTheme ? 'Quest Complete' : 'Complete'}
               </h3>
             </div>
 
@@ -1094,7 +1052,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 className="main-button"
                 onClick={finishWorkout}
               >
-                Finish Workout
+                {isQuestTheme ? 'Complete Quest' : 'Finish Workout'}
               </button>
 
             )}

@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="evolution-crown" viewBox="0 0 120 120">
+    <path d="M38 31 45 18l15 10 15-10 7 13" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="45" cy="17" r="3" fill="currentColor"/><circle cx="60" cy="9" r="3" fill="currentColor"/><circle cx="75" cy="17" r="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="evolution-wings" viewBox="0 0 120 120">
+    <path d="M34 61C19 47 15 34 19 24c12 5 20 15 24 30M86 61c15-14 19-27 15-37-12 5-20 15-24 30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 34 40 49M92 34 80 49" stroke="#fff9df" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="creature-01" viewBox="0 0 120 120">
+    <path d="m35 39-12-19 25 8m37 11 12-19-25 8" fill="#f47b38" stroke="#593b48" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="66" rx="35" ry="33" fill="#ffb24a" stroke="#593b48" stroke-width="4"/>
+    <path d="M46 35c1-13 10-19 14-27 7 13 13 20 13 29" fill="#f04d45" stroke="#593b48" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="63" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="63" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 77q8 7 16 0" fill="none" stroke="#593b48" stroke-width="4" stroke-linecap="round"/>
+    <path d="M28 91q-7 11 4 14h12v-9m48-5q7 11-4 14H76v-9" fill="#f47b38" stroke="#593b48" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M92 79q20-4 11-17 13 8 4 18" fill="#f04d45" stroke="#593b48" stroke-width="4" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="creature-02" viewBox="0 0 120 120">
+    <path d="M32 63 13 44v38zm56 0 19-19v38z" fill="#52b9da" stroke="#263b62" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="64" rx="34" ry="29" fill="#72d5e4" stroke="#263b62" stroke-width="4"/>
+    <path d="M43 40q-1-18 17-28 18 10 17 28" fill="#a5eef0" stroke="#263b62" stroke-width="4"/>
+    <ellipse cx="48" cy="61" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="61" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 74q8 7 16 0m-8 20v12m-19-4 19-8 19 8" fill="none" stroke="#263b62" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="39" cy="70" r="4" fill="#f7a4a4"/><circle cx="81" cy="70" r="4" fill="#f7a4a4"/>
+  </symbol>
+  <symbol id="creature-03" viewBox="0 0 120 120">
+    <path d="M58 34Q29 19 37 7q19 1 23 25Q65 7 85 10q5 17-22 27" fill="#76bb59" stroke="#365a3e" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="70" rx="33" ry="29" fill="#a9d879" stroke="#365a3e" stroke-width="4"/>
+    <ellipse cx="48" cy="67" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="67" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 80q8 7 16 0m-42-2-10 9m72-9 10 9" fill="none" stroke="#365a3e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M43 96v11m34-11v11" stroke="#365a3e" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="41" cy="76" r="4" fill="#f7a4a4"/><circle cx="79" cy="76" r="4" fill="#f7a4a4"/>
+  </symbol>
+  <symbol id="creature-04" viewBox="0 0 120 120">
+    <path d="m34 45-9-24 25 14m36 10 9-24-25 14" fill="#f6d54d" stroke="#4b4260" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 31q31 0 33 34-2 31-33 33-31-2-33-33 2-34 33-34" fill="#ffe875" stroke="#4b4260" stroke-width="4"/>
+    <path d="m88 75 17-8-4 13 11 8-20 4" fill="#f5b345" stroke="#4b4260" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="63" rx="4" ry="6" fill="#26324c"/><ellipse cx="71" cy="63" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 77q8 7 16 0m-27 17-8 9m40-9 8 9" fill="none" stroke="#4b4260" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-05" viewBox="0 0 120 120">
+    <path d="m60 20 28 12 11 27-9 32-30 12-29-12-10-32 12-27z" fill="#a59aae" stroke="#4d4557" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m60 20 2 38 26-26m-26 26 28 33m-28-33-31-6m31 6-29 32" fill="none" stroke="#ded5e5" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="49" cy="64" rx="4" ry="6" fill="#26324c"/><ellipse cx="71" cy="64" rx="4" ry="6" fill="#26324c"/>
+    <path d="M53 78q7 5 14 0" fill="none" stroke="#4d4557" stroke-width="4" stroke-linecap="round"/>
+    <path d="M39 96v9m42-9v9" stroke="#4d4557" stroke-width="5" stroke-linecap="round"/>
+    <path d="m60 27 6 8-6 7-6-7z" fill="#f3c64d"/>
+  </symbol>
+  <symbol id="creature-06" viewBox="0 0 120 120">
+    <path d="M23 70q-10-18 6-28 4-20 24-15 17-14 30 1 25 0 24 23 17 14 2 29-8 17-29 13H40q-22 0-17-23" fill="#b7e5ee" stroke="#426174" stroke-width="4"/>
+    <path d="M43 51q8-11 16 0m2 0q8-11 16 0" fill="none" stroke="#426174" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="49" cy="66" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="66" rx="4" ry="6" fill="#26324c"/>
+    <path d="M53 78q7 6 14 0m-27 12-7 9m41-9 7 9" fill="none" stroke="#426174" stroke-width="4" stroke-linecap="round"/>
+    <path d="M31 36q-9-11 1-17m58 17q9-11-1-17" fill="none" stroke="#79c9dd" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-07" viewBox="0 0 120 120">
+    <path d="m31 45-9-24 27 16m40 8 9-24-27 16" fill="#ec6f4a" stroke="#5d3942" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m49 37 11-25 11 25" fill="#f3c64d" stroke="#5d3942" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="69" rx="34" ry="30" fill="#ff9764" stroke="#5d3942" stroke-width="4"/>
+    <ellipse cx="48" cy="66" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="66" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 79q8 7 16 0M36 91l-9 10m57-10 9 10" fill="none" stroke="#5d3942" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 69q-12-3-10 9m78-9q12-3 10 9" fill="none" stroke="#f3c64d" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-08" viewBox="0 0 120 120">
+    <path d="M29 66 12 49v37zm62 0 17-17v37z" fill="#6eafe5" stroke="#324c71" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="69" rx="33" ry="29" fill="#8bcaf0" stroke="#324c71" stroke-width="4"/>
+    <path d="m45 42 15-20 15 20" fill="#f5d166" stroke="#324c71" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="48" cy="65" r="4" fill="#26324c"/><circle cx="72" cy="65" r="4" fill="#26324c"/>
+    <path d="M52 77q8 7 16 0m-8 17v11" fill="none" stroke="#324c71" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="33" r="5" fill="#f9faf3" stroke="#324c71" stroke-width="3"/>
+    <path d="M39 96q8 10 16 0m10 0q8 10 16 0" fill="none" stroke="#324c71" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-09" viewBox="0 0 120 120">
+    <path d="m34 46-17-9 11 25-8 22 17-3m49-35 17-9-11 25 8 22-17-3" fill="#79a85c" stroke="#3b5841" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="67" rx="32" ry="30" fill="#9cc86e" stroke="#3b5841" stroke-width="4"/>
+    <path d="m39 49-11-15 19 7m34 8 11-15-19 7" fill="#eee2b8" stroke="#3b5841" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="48" cy="64" rx="4" ry="6" fill="#26324c"/><ellipse cx="72" cy="64" rx="4" ry="6" fill="#26324c"/>
+    <path d="M52 77q8 6 16 0m-26 17-3 10m38-10 3 10" fill="none" stroke="#3b5841" stroke-width="4" stroke-linecap="round"/>
+    <path d="M51 31q9-13 18 0" fill="none" stroke="#557b48" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-10" viewBox="0 0 120 120">
+    <path d="m60 17 29 18 5 33-17 29H43L26 68l5-33z" fill="#827b96" stroke="#3d3a53" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m60 18-3 31 32-14M57 49l-30 19m30-19 20 48M57 49l-14 48" fill="none" stroke="#c6bfd7" stroke-width="4" stroke-linecap="round"/>
+    <path d="m57 49 14-9 13 10-6 15-19-1z" fill="#b4e5e8" stroke="#3d3a53" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="48" cy="68" r="3.5" fill="#fff"/><circle cx="69" cy="68" r="3.5" fill="#fff"/>
+    <path d="M53 80q7 5 14 0" fill="none" stroke="#3d3a53" stroke-width="4" stroke-linecap="round"/>
+    <path d="M44 97v8m32-8v8" stroke="#3d3a53" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-11" viewBox="0 0 120 120">
+    <path d="M40 43Q19 22 29 12q14 6 21 24m30 7q21-21 11-32-14 6-21 24" fill="#f2bc4b" stroke="#59494b" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="70" rx="31" ry="29" fill="#f8d46b" stroke="#59494b" stroke-width="4"/>
+    <path d="m44 47 8-10 8 10m8 0 8-10 8 10" fill="none" stroke="#ed754a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="49" cy="66" rx="4" ry="6" fill="#26324c"/><ellipse cx="71" cy="66" rx="4" ry="6" fill="#26324c"/>
+    <path d="M53 79q7 6 14 0m-22 16-7 10m44-10 7 10" fill="none" stroke="#59494b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M91 80q14 2 12 14-8-5-13-3" fill="#ed754a" stroke="#59494b" stroke-width="3"/>
+  </symbol>
+  <symbol id="creature-12" viewBox="0 0 120 120">
+    <path d="M21 71q-10-17 7-28 4-20 24-15 17-14 30 1 25 0 24 23 17 14 2 29-8 17-29 13H40q-22 0-19-23" fill="#dbedfa" stroke="#46627a" stroke-width="4"/>
+    <path d="M45 42q15-18 30 0" fill="none" stroke="#8eb8de" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="49" cy="66" r="4" fill="#26324c"/><circle cx="72" cy="66" r="4" fill="#26324c"/>
+    <path d="M53 78q7 6 14 0m-24 12-8 11m38-11 8 11" fill="none" stroke="#46627a" stroke-width="4" stroke-linecap="round"/>
+    <path d="m34 93-5 9 10-1m37-8 5 9-10-1" fill="#8eb8de" stroke="#46627a" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="creature-13" viewBox="0 0 120 120">
+    <path d="M60 21q35 4 36 42v14q-1 27-36 29-35-2-36-29V63q1-38 36-42" fill="#ffbb51" stroke="#704437" stroke-width="4"/>
+    <path d="M28 69q32-17 64 0M35 42q25 12 50 0M38 94q22-11 44 0" fill="none" stroke="#ed754a" stroke-width="5" stroke-linecap="round"/>
+    <path d="m44 31 16-17 16 17" fill="#f7dc7e" stroke="#704437" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="49" cy="65" r="4" fill="#26324c"/><circle cx="71" cy="65" r="4" fill="#26324c"/>
+    <path d="M53 78q7 6 14 0m-24 27-7 7m38-7 7 7" fill="none" stroke="#704437" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-14" viewBox="0 0 120 120">
+    <path d="M27 67 11 51v33zm66 0 16-16v33z" fill="#4a83c3" stroke="#354d6c" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="68" rx="34" ry="30" fill="#70bbd8" stroke="#354d6c" stroke-width="4"/>
+    <path d="m60 18 14 18-14 12-14-12z" fill="#b0e6e9" stroke="#354d6c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m60 48 10 14-10 17-10-17z" fill="#d8f8ee" stroke="#354d6c" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="43" cy="66" r="3.5" fill="#26324c"/><circle cx="77" cy="66" r="3.5" fill="#26324c"/>
+    <path d="M51 83q9 7 18 0m-9 9v13" fill="none" stroke="#354d6c" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-15" viewBox="0 0 120 120">
+    <path d="M60 21Q30 8 32 35 13 48 31 63q-11 28 15 34 14 17 30 0 26-6 15-34 18-15-1-28Q92 8 60 21" fill="#79a86a" stroke="#385943" stroke-width="4"/>
+    <path d="M60 19v27m-22 1q8 12 22 0 14 12 22 0M34 67q12-7 26 0 14-7 26 0" fill="none" stroke="#c7d797" stroke-width="5" stroke-linecap="round"/>
+    <path d="M43 55q8-8 15 0m4 0q8-8 15 0" fill="none" stroke="#385943" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="48" cy="70" r="3.5" fill="#26324c"/><circle cx="72" cy="70" r="3.5" fill="#26324c"/>
+    <path d="M53 82q7 6 14 0m-21 11-7 13m42-13 7 13" fill="none" stroke="#385943" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="37" r="5" fill="#f3c64d"/>
+  </symbol>
+  <symbol id="creature-16" viewBox="0 0 120 120">
+    <path d="m33 49-20-9 13 28-8 23 22-7m47-35 20-9-13 28 8 23-22-7" fill="#918b9b" stroke="#474556" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m60 19 32 16 7 33-19 30H40L21 68l7-33z" fill="#aaa5b7" stroke="#474556" stroke-width="4" stroke-linejoin="round"/>
+    <path d="m60 19 1 35 31-19M61 54l19 44M61 54 28 35m33 19-21 44" fill="none" stroke="#ded8e8" stroke-width="4" stroke-linecap="round"/>
+    <path d="m46 42 14 7 14-7" fill="none" stroke="#f3c64d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="49" cy="66" r="4" fill="#26324c"/><circle cx="72" cy="66" r="4" fill="#26324c"/>
+    <path d="M54 79q6 5 12 0m-19 17-4 9m34-9 4 9" fill="none" stroke="#474556" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-17" viewBox="0 0 120 120">
+    <path d="m36 43-12-24 26 14m34 10 12-24-26 14" fill="#74b4d2" stroke="#3c4d6b" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="67" rx="32" ry="30" fill="#a2d4eb" stroke="#3c4d6b" stroke-width="4"/>
+    <path d="m61 31 12 15-11 8 13 7-17 21 5-17-12-6 11-8-8-5z" fill="#f3c64d" stroke="#3c4d6b" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="45" cy="65" r="4" fill="#26324c"/><circle cx="75" cy="65" r="4" fill="#26324c"/>
+    <path d="M52 80q8 7 16 0m-23 13-7 10m44-10 7 10" fill="none" stroke="#3c4d6b" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-18" viewBox="0 0 120 120">
+    <path d="M60 57Q31 54 29 35 48 30 60 53 57 25 78 19 90 40 65 57 91 40 103 55 91 73 64 62" fill="#e383b5" stroke="#68445f" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="76" rx="29" ry="25" fill="#f3b2ce" stroke="#68445f" stroke-width="4"/>
+    <circle cx="49" cy="74" r="4" fill="#26324c"/><circle cx="71" cy="74" r="4" fill="#26324c"/>
+    <path d="M53 85q7 6 14 0m-20 11-7 9m40-9 7 9" fill="none" stroke="#68445f" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="56" r="6" fill="#f3c64d" stroke="#68445f" stroke-width="3"/>
+    <path d="M33 87q-9 7-4 15m58-15q9 7 4 15" fill="none" stroke="#76a86a" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="creature-19" viewBox="0 0 120 120">
+    <path d="M19 70q0-26 25-31 6-24 29-17 16 4 18 22 20 6 10 28-8 14-27 13H43Q20 86 19 70" fill="#b5e5e3" stroke="#426677" stroke-width="4"/>
+    <path d="m60 15 14 20-14 13-14-13z" fill="#f2f1e4" stroke="#426677" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M35 54q11-13 22 0m7 0q11-13 22 0" fill="none" stroke="#79bac3" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="67" r="3.5" fill="#26324c"/><circle cx="72" cy="67" r="3.5" fill="#26324c"/>
+    <path d="M53 79q7 6 14 0m-24 10-8 10m38-10 8 10" fill="none" stroke="#426677" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="60" cy="36" r="5" fill="#f3c64d"/>
+  </symbol>
+  <symbol id="creature-20" viewBox="0 0 120 120">
+    <path d="m35 42-16-26 31 16m35 10 16-26-31 16" fill="#e95c48" stroke="#603b48" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60 23q35 1 37 38v16q-2 25-37 27-35-2-37-27V61q2-37 37-38" fill="#ffae4d" stroke="#603b48" stroke-width="4"/>
+    <path d="m45 33 15-17 15 17" fill="#f3d16b" stroke="#603b48" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M31 63q29-13 58 0M36 87q24-11 48 0" fill="none" stroke="#ed704d" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="62" r="4" fill="#26324c"/><circle cx="72" cy="62" r="4" fill="#26324c"/>
+    <path d="M53 76q7 6 14 0m-24 28-8 9m38-9 8 9" fill="none" stroke="#603b48" stroke-width="4" stroke-linecap="round"/>
+    <path d="M92 78q18-3 15 13-9-6-16 0" fill="#e95c48" stroke="#603b48" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="creature-01-stage-1" viewBox="0 0 120 120"><use href="#creature-01"/></symbol>
+  <symbol id="creature-01-stage-2" viewBox="0 0 120 120"><use href="#creature-01"/><use href="#evolution-crown" style="color:#ed704d"/></symbol>
+  <symbol id="creature-01-stage-3" viewBox="0 0 120 120"><use href="#creature-01"/><use href="#evolution-crown" style="color:#f3c64d"/><use href="#evolution-wings" style="color:#ed704d"/></symbol>
+  <symbol id="creature-02-stage-1" viewBox="0 0 120 120"><use href="#creature-02"/></symbol>
+  <symbol id="creature-02-stage-2" viewBox="0 0 120 120"><use href="#creature-02"/><use href="#evolution-crown" style="color:#52b9da"/></symbol>
+  <symbol id="creature-02-stage-3" viewBox="0 0 120 120"><use href="#creature-02"/><use href="#evolution-crown" style="color:#a5eef0"/><use href="#evolution-wings" style="color:#52b9da"/></symbol>
+  <symbol id="creature-03-stage-1" viewBox="0 0 120 120"><use href="#creature-03"/></symbol>
+  <symbol id="creature-03-stage-2" viewBox="0 0 120 120"><use href="#creature-03"/><use href="#evolution-crown" style="color:#76bb59"/></symbol>
+  <symbol id="creature-03-stage-3" viewBox="0 0 120 120"><use href="#creature-03"/><use href="#evolution-crown" style="color:#a9d879"/><use href="#evolution-wings" style="color:#76bb59"/></symbol>
+  <symbol id="creature-04-stage-1" viewBox="0 0 120 120"><use href="#creature-04"/></symbol>
+  <symbol id="creature-04-stage-2" viewBox="0 0 120 120"><use href="#creature-04"/><use href="#evolution-crown" style="color:#f5b345"/></symbol>
+  <symbol id="creature-04-stage-3" viewBox="0 0 120 120"><use href="#creature-04"/><use href="#evolution-crown" style="color:#ffe875"/><use href="#evolution-wings" style="color:#f5b345"/></symbol>
+  <symbol id="creature-05-stage-1" viewBox="0 0 120 120"><use href="#creature-05"/></symbol>
+  <symbol id="creature-05-stage-2" viewBox="0 0 120 120"><use href="#creature-05"/><use href="#evolution-crown" style="color:#a59aae"/></symbol>
+  <symbol id="creature-05-stage-3" viewBox="0 0 120 120"><use href="#creature-05"/><use href="#evolution-crown" style="color:#ded5e5"/><use href="#evolution-wings" style="color:#a59aae"/></symbol>
+  <symbol id="creature-06-stage-1" viewBox="0 0 120 120"><use href="#creature-06"/></symbol>
+  <symbol id="creature-06-stage-2" viewBox="0 0 120 120"><use href="#creature-06"/><use href="#evolution-crown" style="color:#79c9dd"/></symbol>
+  <symbol id="creature-06-stage-3" viewBox="0 0 120 120"><use href="#creature-06"/><use href="#evolution-crown" style="color:#b7e5ee"/><use href="#evolution-wings" style="color:#79c9dd"/></symbol>
+  <symbol id="creature-07-stage-1" viewBox="0 0 120 120"><use href="#creature-07"/></symbol>
+  <symbol id="creature-07-stage-2" viewBox="0 0 120 120"><use href="#creature-07"/><use href="#evolution-crown" style="color:#f3c64d"/></symbol>
+  <symbol id="creature-07-stage-3" viewBox="0 0 120 120"><use href="#creature-07"/><use href="#evolution-crown" style="color:#ff9764"/><use href="#evolution-wings" style="color:#f3c64d"/></symbol>
+  <symbol id="creature-08-stage-1" viewBox="0 0 120 120"><use href="#creature-08"/></symbol>
+  <symbol id="creature-08-stage-2" viewBox="0 0 120 120"><use href="#creature-08"/><use href="#evolution-crown" style="color:#f5d166"/></symbol>
+  <symbol id="creature-08-stage-3" viewBox="0 0 120 120"><use href="#creature-08"/><use href="#evolution-crown" style="color:#8bcaf0"/><use href="#evolution-wings" style="color:#f5d166"/></symbol>
+  <symbol id="creature-09-stage-1" viewBox="0 0 120 120"><use href="#creature-09"/></symbol>
+  <symbol id="creature-09-stage-2" viewBox="0 0 120 120"><use href="#creature-09"/><use href="#evolution-crown" style="color:#557b48"/></symbol>
+  <symbol id="creature-09-stage-3" viewBox="0 0 120 120"><use href="#creature-09"/><use href="#evolution-crown" style="color:#9cc86e"/><use href="#evolution-wings" style="color:#557b48"/></symbol>
+  <symbol id="creature-10-stage-1" viewBox="0 0 120 120"><use href="#creature-10"/></symbol>
+  <symbol id="creature-10-stage-2" viewBox="0 0 120 120"><use href="#creature-10"/><use href="#evolution-crown" style="color:#b4e5e8"/></symbol>
+  <symbol id="creature-10-stage-3" viewBox="0 0 120 120"><use href="#creature-10"/><use href="#evolution-crown" style="color:#c6bfd7"/><use href="#evolution-wings" style="color:#b4e5e8"/></symbol>
+  <symbol id="creature-11-stage-1" viewBox="0 0 120 120"><use href="#creature-11"/></symbol>
+  <symbol id="creature-11-stage-2" viewBox="0 0 120 120"><use href="#creature-11"/><use href="#evolution-crown" style="color:#ed754a"/></symbol>
+  <symbol id="creature-11-stage-3" viewBox="0 0 120 120"><use href="#creature-11"/><use href="#evolution-crown" style="color:#f8d46b"/><use href="#evolution-wings" style="color:#ed754a"/></symbol>
+  <symbol id="creature-12-stage-1" viewBox="0 0 120 120"><use href="#creature-12"/></symbol>
+  <symbol id="creature-12-stage-2" viewBox="0 0 120 120"><use href="#creature-12"/><use href="#evolution-crown" style="color:#8eb8de"/></symbol>
+  <symbol id="creature-12-stage-3" viewBox="0 0 120 120"><use href="#creature-12"/><use href="#evolution-crown" style="color:#dbedfa"/><use href="#evolution-wings" style="color:#8eb8de"/></symbol>
+  <symbol id="creature-13-stage-1" viewBox="0 0 120 120"><use href="#creature-13"/></symbol>
+  <symbol id="creature-13-stage-2" viewBox="0 0 120 120"><use href="#creature-13"/><use href="#evolution-crown" style="color:#ed754a"/></symbol>
+  <symbol id="creature-13-stage-3" viewBox="0 0 120 120"><use href="#creature-13"/><use href="#evolution-crown" style="color:#f7dc7e"/><use href="#evolution-wings" style="color:#ed754a"/></symbol>
+  <symbol id="creature-14-stage-1" viewBox="0 0 120 120"><use href="#creature-14"/></symbol>
+  <symbol id="creature-14-stage-2" viewBox="0 0 120 120"><use href="#creature-14"/><use href="#evolution-crown" style="color:#70bbd8"/></symbol>
+  <symbol id="creature-14-stage-3" viewBox="0 0 120 120"><use href="#creature-14"/><use href="#evolution-crown" style="color:#d8f8ee"/><use href="#evolution-wings" style="color:#70bbd8"/></symbol>
+  <symbol id="creature-15-stage-1" viewBox="0 0 120 120"><use href="#creature-15"/></symbol>
+  <symbol id="creature-15-stage-2" viewBox="0 0 120 120"><use href="#creature-15"/><use href="#evolution-crown" style="color:#c7d797"/></symbol>
+  <symbol id="creature-15-stage-3" viewBox="0 0 120 120"><use href="#creature-15"/><use href="#evolution-crown" style="color:#79a86a"/><use href="#evolution-wings" style="color:#c7d797"/></symbol>
+  <symbol id="creature-16-stage-1" viewBox="0 0 120 120"><use href="#creature-16"/></symbol>
+  <symbol id="creature-16-stage-2" viewBox="0 0 120 120"><use href="#creature-16"/><use href="#evolution-crown" style="color:#ded8e8"/></symbol>
+  <symbol id="creature-16-stage-3" viewBox="0 0 120 120"><use href="#creature-16"/><use href="#evolution-crown" style="color:#aaa5b7"/><use href="#evolution-wings" style="color:#ded8e8"/></symbol>
+  <symbol id="creature-17-stage-1" viewBox="0 0 120 120"><use href="#creature-17"/></symbol>
+  <symbol id="creature-17-stage-2" viewBox="0 0 120 120"><use href="#creature-17"/><use href="#evolution-crown" style="color:#f3c64d"/></symbol>
+  <symbol id="creature-17-stage-3" viewBox="0 0 120 120"><use href="#creature-17"/><use href="#evolution-crown" style="color:#a2d4eb"/><use href="#evolution-wings" style="color:#f3c64d"/></symbol>
+  <symbol id="creature-18-stage-1" viewBox="0 0 120 120"><use href="#creature-18"/></symbol>
+  <symbol id="creature-18-stage-2" viewBox="0 0 120 120"><use href="#creature-18"/><use href="#evolution-crown" style="color:#f3c64d"/></symbol>
+  <symbol id="creature-18-stage-3" viewBox="0 0 120 120"><use href="#creature-18"/><use href="#evolution-crown" style="color:#f3b2ce"/><use href="#evolution-wings" style="color:#76a86a"/></symbol>
+  <symbol id="creature-19-stage-1" viewBox="0 0 120 120"><use href="#creature-19"/></symbol>
+  <symbol id="creature-19-stage-2" viewBox="0 0 120 120"><use href="#creature-19"/><use href="#evolution-crown" style="color:#79bac3"/></symbol>
+  <symbol id="creature-19-stage-3" viewBox="0 0 120 120"><use href="#creature-19"/><use href="#evolution-crown" style="color:#f2f1e4"/><use href="#evolution-wings" style="color:#79bac3"/></symbol>
+  <symbol id="creature-20-stage-1" viewBox="0 0 120 120"><use href="#creature-20"/></symbol>
+  <symbol id="creature-20-stage-2" viewBox="0 0 120 120"><use href="#creature-20"/><use href="#evolution-crown" style="color:#f3d16b"/></symbol>
+  <symbol id="creature-20-stage-3" viewBox="0 0 120 120"><use href="#creature-20"/><use href="#evolution-crown" style="color:#ffae4d"/><use href="#evolution-wings" style="color:#f3d16b"/></symbol>
+</svg>

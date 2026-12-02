@@ -360,6 +360,7 @@ function Member({ user, onSignOut, theme, onToggleTheme }) {
       <App
         key={user.id}
         initialProfile={profile}
+        accountEmail={user.email}
         onSignOut={onSignOut}
         theme={theme}
         onToggleTheme={onToggleTheme}

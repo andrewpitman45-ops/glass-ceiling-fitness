@@ -454,3 +454,297 @@ html[data-theme="dark"] .dashboard .day-picker option {
   background: #0b151e;
   color: var(--text);
 }
+
+.dashboard.quest-theme {
+  --bg: #fff8df;
+  --panel: #fffefa;
+  --text: #17233c;
+  --muted: #596781;
+  --line: #273554;
+  --accent: #e83c4b;
+  min-height: 100svh;
+  color: var(--text);
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", ui-rounded, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle, #f8cb4a50 1.5px, transparent 2px),
+    radial-gradient(circle, #4375de28 1px, transparent 1.8px),
+    linear-gradient(145deg, #fff8df, #f1f6ff 58%, #fff8df);
+  background-size: 24px 24px, 17px 17px, cover;
+  background-attachment: fixed;
+}
+
+.dashboard.quest-theme .top-bar {
+  border-bottom: 3px solid var(--line);
+}
+
+.dashboard.quest-theme .brand img {
+  border: 3px solid #f3c640;
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--line);
+}
+
+.dashboard.quest-theme .brand-fitness,
+.dashboard.quest-theme .welcome h2,
+.dashboard.quest-theme .goal-card h3,
+.dashboard.quest-theme .workout-card h3 {
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", ui-rounded, sans-serif;
+  font-weight: 900;
+}
+
+.dashboard.quest-theme .welcome p,
+.dashboard.quest-theme .brand-fitness span,
+.dashboard.quest-theme .selected-day-label {
+  color: #2458d3;
+  font-weight: 900;
+}
+
+.dashboard.quest-theme .goal-card,
+.dashboard.quest-theme .workout-card,
+.dashboard.quest-theme .stat-card,
+.dashboard.quest-theme .reward-card,
+.dashboard.quest-theme .day-picker,
+.dashboard.quest-theme .quest-profile {
+  color: var(--text);
+  background: #fffefa;
+  border: 3px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #27355424;
+}
+
+.dashboard.quest-theme .goal-card,
+.dashboard.quest-theme .workout-card {
+  border-top: 3px solid var(--line);
+}
+
+.dashboard.quest-theme .stat-card:nth-child(odd) {
+  border-color: #e83c4b;
+}
+
+.dashboard.quest-theme .stat-card:nth-child(even) {
+  border-color: #2458d3;
+}
+
+.dashboard.quest-theme .stat-card h3,
+.dashboard.quest-theme .reward-week,
+.dashboard.quest-theme .goal-header > strong,
+.dashboard.quest-theme .calorie-estimate,
+.dashboard.quest-theme .info-group h4,
+.dashboard.quest-theme .video-link,
+.dashboard.quest-theme .exercise-video-link {
+  color: #2458d3;
+}
+
+.dashboard.quest-theme .main-button,
+.dashboard.quest-theme .secondary-button,
+.dashboard.quest-theme .sign-out,
+.dashboard.quest-theme .builder-title button,
+.dashboard.quest-theme .complete-button,
+.dashboard.quest-theme .exercise button,
+.dashboard.quest-theme .category-button,
+.dashboard.quest-theme .profile-nav button.nav-action {
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 13px;
+  color: var(--text);
+  font-weight: 800;
+  box-shadow: 0 3px 0 #27355424;
+}
+
+.dashboard.quest-theme .main-button,
+.dashboard.quest-theme .day-selector .main-button {
+  color: #fff;
+  background: linear-gradient(110deg, #e83c4b, #2458d3);
+}
+
+.dashboard.quest-theme .main-button:hover,
+.dashboard.quest-theme .day-selector .main-button:hover {
+  background: linear-gradient(110deg, #cc283a, #1946b2);
+}
+
+.dashboard.quest-theme .secondary-button,
+.dashboard.quest-theme .sign-out,
+.dashboard.quest-theme .builder-title button,
+.dashboard.quest-theme .complete-button,
+.dashboard.quest-theme .exercise button,
+.dashboard.quest-theme .category-button,
+.dashboard.quest-theme .profile-nav button.nav-action {
+  background: #fffefa;
+}
+
+.dashboard.quest-theme .secondary-button:hover,
+.dashboard.quest-theme .sign-out:hover,
+.dashboard.quest-theme .builder-title button:hover,
+.dashboard.quest-theme .complete-button:hover,
+.dashboard.quest-theme .exercise button:hover,
+.dashboard.quest-theme .category-button:hover,
+.dashboard.quest-theme .profile-nav button.nav-action:hover,
+.dashboard.quest-theme .active-category {
+  background: #fff2bd;
+  border-color: #2458d3;
+}
+
+.dashboard.quest-theme .day-selector .main-button,
+.dashboard.quest-theme .day-selector .secondary-button {
+  min-width: 76px;
+  margin-top: 0;
+  padding: 8px;
+}
+
+.dashboard.quest-theme .settings-menu-panel,
+.dashboard.quest-theme .builder-exercise,
+.dashboard.quest-theme .active-workout-card,
+.dashboard.quest-theme .info-group,
+.dashboard.quest-theme .friend-connection,
+.dashboard.quest-theme .friend-post,
+.dashboard.quest-theme .nutrition-summary > div,
+.dashboard.quest-theme .macro-chart,
+.dashboard.quest-theme .weight-chart-wrap {
+  color: var(--text);
+  background: #fffefa;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.dashboard.quest-theme .settings-menu-item {
+  color: var(--text);
+}
+
+.dashboard.quest-theme .settings-menu-item:hover,
+.dashboard.quest-theme .settings-menu-item:focus-visible {
+  background: #fff2bd;
+  color: #2458d3;
+}
+
+.dashboard.quest-theme input,
+.dashboard.quest-theme select,
+.dashboard.quest-theme textarea {
+  color-scheme: light;
+  color: var(--text);
+  background: #fff;
+  border: 2px solid #63718a;
+  border-radius: 11px;
+}
+
+.dashboard.quest-theme input:focus-visible,
+.dashboard.quest-theme select:focus-visible,
+.dashboard.quest-theme textarea:focus-visible,
+.dashboard.quest-theme button:focus-visible,
+.dashboard.quest-theme a:focus-visible {
+  outline: 3px solid #f3c640;
+  outline-offset: 3px;
+}
+
+.dashboard.quest-theme .progress-track,
+.dashboard.quest-theme .macro-track {
+  background: #dce5f8;
+}
+
+.dashboard.quest-theme .progress-fill {
+  background: linear-gradient(90deg, #f3c640, #e83c4b, #2458d3);
+}
+
+.quest-profile {
+  max-width: 1040px;
+  margin: 0 auto 20px;
+  padding: 22px 26px;
+}
+
+.quest-profile-heading,
+.quest-xp-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quest-eyebrow {
+  margin: 0 0 5px;
+  color: #2458d3;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.quest-profile-heading h3 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.quest-level {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border: 2px solid #273554;
+  border-radius: 12px;
+  background: #f3c640;
+  color: #17233c;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.quest-xp-labels {
+  margin-top: 18px;
+  color: #2458d3;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quest-xp-track {
+  height: 16px;
+  margin-top: 7px;
+  overflow: hidden;
+  border: 2px solid #273554;
+  border-radius: 999px;
+  background: #e4e9f2;
+}
+
+.quest-xp-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f3c640, #f08a32);
+  transition: width .25s ease;
+}
+
+.quest-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.quest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 2px dashed #8290a6;
+  border-radius: 999px;
+  color: #596781;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.quest-badge.earned {
+  border-style: solid;
+  border-color: #bd8d00;
+  background: #fff2bd;
+  color: #593f00;
+}
+
+.quest-badge.earned span {
+  color: #d18d00;
+}
+
+@media (max-width: 560px) {
+  .quest-profile {
+    padding: 18px;
+  }
+
+  .quest-badges {
+    gap: 7px;
+  }
+
+  .quest-badge {
+    font-size: 11px;
+  }
+}

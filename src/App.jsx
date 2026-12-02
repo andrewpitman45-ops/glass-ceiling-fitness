@@ -7,7 +7,7 @@ import WeightTracker from './WeightTracker'
 import { ProfileForm } from './Profiles'
 import { supabase } from './supabase'
 
-const FitnessDex = lazy(() => import('./FitnessDex'))
+const PokemonDex = lazy(() => import('./PokemonDex'))
 
 const EMPTY_WEEKLY_WORKOUTS = {
   monday: [],
@@ -221,7 +221,7 @@ function normalizeRewards(profile, trackRewards) {
 
 function App({ initialProfile, accountEmail, onSignOut, theme, onToggleTheme }) {
   const isQuestTheme = accountEmail?.trim().toLowerCase() === 'bzarinetchi@gmail.com'
-  const dashboardClass = isQuestTheme ? 'dashboard quest-theme' : 'dashboard'
+  const dashboardClass = isQuestTheme ? 'dashboard quest-theme pokemon-theme' : 'dashboard'
   const [screen, setScreen] = useState('home')
   const [selectedDay, setSelectedDay] = useState(() =>
     ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][new Date().getDay()]
@@ -476,11 +476,11 @@ const workout = weeklyWorkouts[selectedDay] || []
 
   const navigation = (
     <nav className="profile-nav" aria-label="Profile navigation">
-      <button className="nav-action" onClick={() => setScreen('home')}>Dashboard</button>
-      <button className="nav-action" onClick={() => setScreen('nutrition')}>Log Food</button>
-      <button className="nav-action" onClick={() => setScreen('weight')}>Progress</button>
-      {isQuestTheme && <button className="nav-action" onClick={() => setScreen('dex')}>Fitness Dex</button>}
-      <button className="nav-action" onClick={() => setScreen('profile')}>Profile</button>
+      <button className={`nav-action${isQuestTheme && screen === 'home' ? ' is-current' : ''}`} aria-current={screen === 'home' ? 'page' : undefined} onClick={() => setScreen('home')}>Dashboard</button>
+      <button className={`nav-action${isQuestTheme && screen === 'nutrition' ? ' is-current' : ''}`} aria-current={screen === 'nutrition' ? 'page' : undefined} onClick={() => setScreen('nutrition')}>Log Food</button>
+      <button className={`nav-action${isQuestTheme && screen === 'weight' ? ' is-current' : ''}`} aria-current={screen === 'weight' ? 'page' : undefined} onClick={() => setScreen('weight')}>Progress</button>
+      {isQuestTheme && <button className={`nav-action${screen === 'dex' ? ' is-current' : ''}`} aria-current={screen === 'dex' ? 'page' : undefined} onClick={() => setScreen('dex')}>Pokédex</button>}
+      <button className={`nav-action${isQuestTheme && screen === 'profile' ? ' is-current' : ''}`} aria-current={screen === 'profile' ? 'page' : undefined} onClick={() => setScreen('profile')}>{isQuestTheme ? 'Trainer Profile' : 'Profile'}</button>
       <div className="settings-menu">
         <button
           className="nav-action settings-button"
@@ -515,8 +515,8 @@ const workout = weeklyWorkouts[selectedDay] || []
       <main className={dashboardClass}>
         <header className="top-bar"><Brand />{navigation}</header>
         {notice}
-        <Suspense fallback={<p role="status">Loading your Fitness Dex…</p>}>
-          <FitnessDex userId={profile.id} />
+        <Suspense fallback={<p role="status">Loading your Pokédex…</p>}>
+          <PokemonDex />
         </Suspense>
         <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
       </main>
@@ -576,10 +576,10 @@ const workout = weeklyWorkouts[selectedDay] || []
           {navigation}
         </header>
         {notice}
-        <section className="welcome"><p>{isQuestTheme ? 'Your adventure starts here' : "You're With Us Fitness"}</p><h2>{isQuestTheme ? 'Trainer Hub' : 'Dashboard'}</h2></section>
+        <section className="welcome"><p>{isQuestTheme ? 'POKÉMON TRAINER' : "You're With Us Fitness"}</p><h2>{isQuestTheme ? screen === 'profile' ? 'Trainer Profile' : 'Trainer Dashboard' : 'Dashboard'}</h2></section>
         {screen === 'profile' ? (
           <section className="workout-card settings-card">
-            <h3>Edit profile</h3>
+            <h3>{isQuestTheme ? 'Trainer details' : 'Edit profile'}</h3>
             <ProfileForm profile={profile} onSave={saveDetails} onCancel={() => setScreen('home')} />
           </section>
         ) : (
@@ -588,7 +588,7 @@ const workout = weeklyWorkouts[selectedDay] || []
               <section className="quest-profile" aria-labelledby="quest-profile-title">
                 <div className="quest-profile-heading">
                   <div>
-                    <p className="quest-eyebrow">TRAINER PROFILE</p>
+                    <p className="quest-eyebrow">POKÉMON TRAINER</p>
                     <h3 id="quest-profile-title">{profile.name || 'Adventurer'}</h3>
                   </div>
                   <span className="quest-level">LEVEL {trainerLevel}</span>
@@ -609,18 +609,18 @@ const workout = weeklyWorkouts[selectedDay] || []
               <section className="stat-card"><p>Workouts this month</p><h3>{monthlyWorkoutCount}</h3></section>
               <section className="stat-card"><p>Exercises scheduled</p><h3>{workout.length}</h3></section>
             </div>
-            <p className="small-text selected-day-label">{isQuestTheme ? `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Quest` : selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)}</p>
+            <p className="small-text selected-day-label">{isQuestTheme ? `${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} workout plan` : selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)}</p>
             <section className="workout-card">
               {workout[0]?.dayTitle && <h3>{workout[0].dayTitle}</h3>}
-              {isQuestTheme && workout.length === 0 && <h3>Ready for a new quest?</h3>}
+              {isQuestTheme && workout.length === 0 && selectedDay !== 'sunday' && <h3>No workout planned for this day</h3>}
               {selectedDay === 'sunday' && workout.length === 0 && <p>Rest day — optional relaxed walk. No required workout.</p>}
               {workout.map((item, index) => <div key={index}>
                 {item.session && item.session !== workout[index - 1]?.session && <h4>{item.session}</h4>}
                 <p><strong>{item.name}</strong>{item.prescription && ' — ' + item.prescription}</p>
                 {item.notes && <p style={{ whiteSpace: 'pre-line' }}>{item.notes}</p>}
               </div>)}
-              <button className="main-button" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Choose Your Quest' : 'Log Workout'}</button>
-              {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>{isQuestTheme ? 'Continue Quest' : 'Resume workout'}</button>}
+              <button className="main-button" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Choose a workout' : 'Log Workout'}</button>
+              {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>{isQuestTheme ? 'Continue workout' : 'Resume workout'}</button>}
             </section>
             {isQuestTheme && (
               <section className="reward-card">
@@ -659,7 +659,7 @@ const workout = weeklyWorkouts[selectedDay] || []
           <p>Workout Builder</p>
 
           <h2>
-            {isQuestTheme ? `Build ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Quest` : `Build ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Workout`}
+            {isQuestTheme ? `Plan ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Workout` : `Build ${selectedDay.charAt(0).toUpperCase() + selectedDay.slice(1)} Workout`}
           </h2>
 
         </section>

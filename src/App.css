@@ -494,6 +494,11 @@ html[data-theme="dark"] .dashboard .day-picker option {
   box-shadow: 0 5px 0 #27355424;
 }
 
+.dashboard.pokemon-theme .quest-profile {
+  border-top-color: #e83c4b;
+  border-bottom-color: #2458d3;
+}
+
 .dashboard.quest-theme .day-picker label,
 .dashboard.quest-theme .day-picker label strong,
 .dashboard.quest-theme .day-picker label span {
@@ -882,4 +887,222 @@ html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options lab
 
 html[data-theme="dark"] .dashboard.quest-theme .profile-form .client-options small {
   color: #46536b;
+}
+
+.dashboard.pokemon-theme {
+  --text: #152b46;
+  --muted: #425a72;
+  --line: #24496b;
+  --accent: #c52d39;
+  background-color: #f8f2d9;
+  background-image:
+    radial-gradient(ellipse at 92% 3%, #fff4ad 0 42px, transparent 44px),
+    linear-gradient(180deg, #cce9ff 0, #eaf6ff 300px, #f8f2d9 760px, #fff8df 100%);
+  background-attachment: scroll;
+}
+
+.dashboard.pokemon-theme .top-bar {
+  border-bottom: 3px solid #24496b;
+}
+
+.dashboard.pokemon-theme .brand img {
+  border-color: #e2b83b;
+  box-shadow: 0 3px 0 #24496b;
+}
+
+.dashboard.pokemon-theme .brand-fitness span,
+.dashboard.pokemon-theme .welcome p,
+.dashboard.pokemon-theme .selected-day-label,
+.dashboard.pokemon-theme .quest-eyebrow {
+  color: #164f8f;
+}
+
+.dashboard.pokemon-theme .welcome {
+  padding: 18px 22px;
+  border-left: 8px solid #c52d39;
+  border-bottom: 3px solid #e2b83b;
+  border-radius: 12px;
+  background: #fffefa;
+  box-shadow: 0 3px 0 #24496b20;
+}
+
+.dashboard.pokemon-theme .welcome p {
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.dashboard.pokemon-theme .welcome h2,
+.dashboard.pokemon-theme .workout-card h3,
+.dashboard.pokemon-theme .goal-card h3,
+.dashboard.pokemon-theme .reward-card h3 {
+  color: #152b46;
+}
+
+.dashboard.pokemon-theme .quest-profile,
+.dashboard.pokemon-theme .goal-card,
+.dashboard.pokemon-theme .workout-card,
+.dashboard.pokemon-theme .stat-card,
+.dashboard.pokemon-theme .reward-card,
+.dashboard.pokemon-theme .day-picker {
+  border-color: #24496b;
+  border-radius: 16px;
+  background: #fffefa;
+  box-shadow: 0 3px 0 #24496b20;
+}
+
+.dashboard.pokemon-theme .quest-profile {
+  border-top: 5px solid #c52d39;
+  border-bottom: 5px solid #2860a8;
+}
+
+.dashboard.pokemon-theme .stat-card:nth-child(odd) {
+  border-top: 5px solid #c52d39;
+}
+
+.dashboard.pokemon-theme .stat-card:nth-child(even) {
+  border-top: 5px solid #2860a8;
+}
+
+.dashboard.pokemon-theme .stat-card h3,
+.dashboard.pokemon-theme .reward-week,
+.dashboard.pokemon-theme .goal-header > strong,
+.dashboard.pokemon-theme .calorie-estimate,
+.dashboard.pokemon-theme .info-group h4,
+.dashboard.pokemon-theme .video-link,
+.dashboard.pokemon-theme .exercise-video-link {
+  color: #164f8f;
+}
+
+.dashboard.pokemon-theme .quest-level {
+  border-color: #24496b;
+  background: #ffe177;
+}
+
+.dashboard.pokemon-theme .quest-xp-track {
+  border-color: #24496b;
+  background: #e5f1fb;
+}
+
+.dashboard.pokemon-theme .quest-xp-fill {
+  background: #e4b934;
+  transition: none;
+}
+
+.dashboard.pokemon-theme .quest-badge {
+  border-color: #73869a;
+  color: #425a72;
+}
+
+.dashboard.pokemon-theme .quest-badge.earned {
+  border-color: #8a6900;
+  background: #fff3bd;
+  color: #493900;
+}
+
+.dashboard.pokemon-theme .main-button,
+.dashboard.pokemon-theme .day-selector .main-button {
+  border-color: #8f202a;
+  border-radius: 12px;
+  background: #b92b36;
+  color: #fff;
+  box-shadow: 0 3px 0 #24496b30;
+}
+
+.dashboard.pokemon-theme .main-button:hover,
+.dashboard.pokemon-theme .day-selector .main-button:hover {
+  background: #9e202a;
+}
+
+.dashboard.pokemon-theme .secondary-button,
+.dashboard.pokemon-theme .sign-out,
+.dashboard.pokemon-theme .builder-title button,
+.dashboard.pokemon-theme .complete-button,
+.dashboard.pokemon-theme .exercise button,
+.dashboard.pokemon-theme .category-button,
+.dashboard.pokemon-theme .profile-nav button.nav-action {
+  border-color: #24496b;
+  border-radius: 12px;
+  background: #fffefa;
+  color: #152b46;
+  box-shadow: 0 2px 0 #24496b20;
+}
+
+.dashboard.pokemon-theme .profile-nav button.nav-action.is-current {
+  border-color: #164f8f;
+  background: #dceeff;
+  box-shadow: inset 0 -3px #164f8f;
+  color: #123d6d;
+}
+
+.dashboard.pokemon-theme .secondary-button:hover,
+.dashboard.pokemon-theme .sign-out:hover,
+.dashboard.pokemon-theme .builder-title button:hover,
+.dashboard.pokemon-theme .complete-button:hover,
+.dashboard.pokemon-theme .exercise button:hover,
+.dashboard.pokemon-theme .category-button:hover,
+.dashboard.pokemon-theme .profile-nav button.nav-action:hover,
+.dashboard.pokemon-theme .active-category {
+  border-color: #164f8f;
+  background: #e6f2fc;
+}
+
+.dashboard.pokemon-theme .settings-menu-panel,
+.dashboard.pokemon-theme .builder-exercise,
+.dashboard.pokemon-theme .active-workout-card,
+.dashboard.pokemon-theme .info-group,
+.dashboard.pokemon-theme .nutrition-summary > div,
+.dashboard.pokemon-theme .macro-chart,
+.dashboard.pokemon-theme .weight-chart-wrap {
+  border-color: #24496b;
+  background: #fffefa;
+}
+
+.dashboard.pokemon-theme .settings-menu-item:hover,
+.dashboard.pokemon-theme .settings-menu-item:focus-visible {
+  background: #e6f2fc;
+  color: #123d6d;
+}
+
+.dashboard.pokemon-theme input,
+.dashboard.pokemon-theme select,
+.dashboard.pokemon-theme textarea {
+  border-color: #526b82;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.dashboard.pokemon-theme input:focus-visible,
+.dashboard.pokemon-theme select:focus-visible,
+.dashboard.pokemon-theme textarea:focus-visible,
+.dashboard.pokemon-theme button:focus-visible,
+.dashboard.pokemon-theme a:focus-visible {
+  outline: 3px solid #9a6d00;
+  outline-offset: 3px;
+}
+
+.dashboard.pokemon-theme .day-picker label,
+.dashboard.pokemon-theme .day-picker label strong {
+  color: #152b46;
+}
+
+.dashboard.pokemon-theme .day-picker label span {
+  color: #425a72;
+}
+
+.dashboard.pokemon-theme .day-picker select {
+  border-color: #526b82;
+  background: #fff;
+  color: #152b46;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard.pokemon-theme *,
+  .dashboard.pokemon-theme *::before,
+  .dashboard.pokemon-theme *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

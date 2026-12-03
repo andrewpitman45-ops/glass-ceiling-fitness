@@ -185,6 +185,51 @@ button:disabled { cursor: wait; opacity: .6; }
 .goal-card, .workout-card, .stat-card, .reward-card, .login-card { border-radius: 30px; border-color: #dfc5c8; box-shadow: 0 14px 38px #32101814, inset 0 1px #c51f3512; }
 .main-button, .secondary-button, .sign-out, .complete-button, .builder-title button, .exercise button { border-radius: 999px; }
 .profile-nav .gear-button { border-radius: 50%; }
+
+.food-screen { padding-bottom: 48px; }
+.food-screen .top-bar { max-width: 900px; margin-bottom: 24px; }
+.food-page-heading { max-width: 900px; margin: 0 auto 18px; }
+.food-page-heading p { margin-bottom: 6px; color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: 2px; }
+.food-page-heading h2 { margin: 0; font-size: clamp(26px, 4vw, 36px); letter-spacing: -1px; }
+.food-screen > .workout-card { max-width: 900px; padding: 24px; }
+.food-screen .nutrition-summary { margin: 18px 0; }
+.food-screen .nutrition-summary > div { border-radius: 14px; padding: 18px; box-shadow: 0 8px 20px #3210180b; }
+.food-screen .nutrition-entry-form { padding-top: 20px; }
+.food-screen .food-log-hint { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.food-screen .nutrition-inputs { gap: 14px; }
+.food-screen .nutrition-inputs input, .food-screen .nutrition-inputs select { border-radius: 12px; }
+.food-screen .food-nutrition-preview { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 14px; background: #fff1f2; border-radius: 14px; text-align: center; }
+.food-screen .food-nutrition-preview span { color: var(--muted); font-size: 12px; }
+.food-screen .food-nutrition-preview strong { color: var(--accent); font-size: 18px; }
+.food-screen .nutrition-list { margin-top: 24px; }
+.food-screen .food-meal-group { margin: 14px 0; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #ffffffb8; }
+.food-screen .food-meal-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.food-screen .food-meal-heading h4 { margin: 0; font-size: 15px; }
+.food-screen .food-meal-heading strong { color: var(--accent); font-size: 13px; }
+.food-screen .nutrition-item { gap: 12px; }
+.food-screen .nutrition-item > div { min-width: 0; }
+.food-screen .nutrition-item > div > strong { display: block; overflow-wrap: anywhere; }
+.food-screen .nutrition-item > div > span { margin-top: 4px; line-height: 1.5; }
+.food-screen .nutrition-item > strong { white-space: nowrap; font-size: 13px; }
+.food-screen .nutrition-details { margin-top: 18px; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #ffffffb8; }
+.food-screen .nutrition-details > summary { cursor: pointer; font-weight: 700; }
+.food-screen .nutrition-details .macro-chart { margin-bottom: 0; border: 0; padding: 16px 0 0; }
+.food-screen > .welcome { max-width: 900px; margin-top: 12px; }
+@media (max-width: 760px) {
+  .food-screen { padding: 16px 12px 96px; }
+  .food-screen .top-bar { position: static; margin-bottom: 20px; padding-bottom: 16px; }
+  .food-screen .profile-nav { position: fixed; z-index: 20; right: 0; bottom: 0; left: 0; display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; width: 100%; padding: 10px max(12px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)); overflow-x: auto; border-top: 1px solid var(--line); background: #fffafaf2; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .food-screen .profile-nav button { flex: 0 0 auto; width: auto; max-width: none; min-width: 90px; border-radius: 999px; }
+  .food-screen .settings-menu { flex: 0 0 auto; }
+  .food-screen > .workout-card { padding: 18px; }
+  .food-screen .nutrition-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .food-screen .nutrition-item button { grid-column: 1 / -1; justify-self: end; padding: 4px 0; }
+}
+@media (max-width: 420px) {
+  .food-screen .nutrition-summary > div { padding: 14px; }
+  .food-screen .nutrition-summary strong { font-size: 24px; }
+  .food-screen .food-nutrition-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .settings-menu-panel { border-radius: 24px; padding: 10px; }
 .settings-menu-item { border-radius: 16px; }
 .profile-nav .settings-menu-item { width: 100%; height: auto; min-height: 40px; max-width: none; overflow: visible; text-overflow: clip; white-space: normal; }

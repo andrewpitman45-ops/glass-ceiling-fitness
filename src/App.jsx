@@ -93,6 +93,43 @@ const exerciseLibrary = {
     'Dumbbell Suitcase Hold',
   ],
 
+  'Free Weights': [
+    'Barbell Bench Press',
+    'Dumbbell Floor Press',
+    'Dumbbell Chest Fly',
+    'Incline Dumbbell Chest Fly',
+    'Barbell Bent-Over Row',
+    'Chest-Supported Dumbbell Row',
+    'Dumbbell Renegade Row',
+    'Barbell Deadlift',
+    'Dumbbell Romanian Deadlift',
+    'Kettlebell Deadlift',
+    'Arnold Press',
+    'Dumbbell Front Raise',
+    'Dumbbell Rear-Delt Fly',
+    'Barbell Shrugs',
+    'Barbell Bicep Curl',
+    'Incline Dumbbell Curl',
+    'Concentration Curl',
+    'Zottman Curl',
+    'Dumbbell Skull Crusher',
+    'Dumbbell Triceps Kickback',
+    'Close-Grip Barbell Bench Press',
+    'Dumbbell Goblet Squat',
+    'Barbell Front Squat',
+    'Dumbbell Reverse Lunge',
+    'Dumbbell Bulgarian Split Squat',
+    'Dumbbell Step-Up',
+    'Barbell Hip Thrust',
+    'Dumbbell Glute Bridge',
+    'Kettlebell Swing',
+    'Kettlebell Goblet Squat',
+    'Dumbbell Farmer Carry',
+    'Dumbbell Side Bend',
+    'Weighted Plank',
+    'Plate Pinch Hold',
+  ],
+
   'Recovery / Mobility': [
     'Easy Walking',
     'Light Stretching',
@@ -524,10 +561,10 @@ const workout = weeklyWorkouts[selectedDay] || []
   }
 
   if (screen === 'nutrition') {
-    return <main className={dashboardClass}>
+    return <main className={`${dashboardClass} food-screen`}>
       <header className="top-bar"><Brand />{navigation}</header>
       {notice}
-      <section className="welcome"><p>Nutrition</p><h2>Log Food</h2></section>
+      <section className="food-page-heading"><p>DAILY TRACKER</p><h2>Food &amp; calories</h2></section>
       <Nutrition key={profile.id} profile={profile} onSave={updateProfile} />
       <div className="welcome"><button className="secondary-button" onClick={() => setScreen('home')}>Dashboard</button></div>
     </main>
@@ -585,21 +622,6 @@ const workout = weeklyWorkouts[selectedDay] || []
         ) : (
           <>
             {isQuestTheme && (
-              <section className="pokemon-field-card" aria-labelledby="pokemon-field-title">
-                <div className="pokemon-field-copy">
-                  <img className="pokemon-wordmark" src="/pokemon-dex/pokemon-wordmark.png" alt="Pokémon" />
-                  <p className="pokemon-field-eyebrow">TRAINER DASHBOARD</p>
-                  <h3 id="pokemon-field-title">One step at a time.</h3>
-                  <p>Choose today’s workout. Complete activities in the app to earn Pokémon for your Pokédex.</p>
-                  <button className="secondary-button" type="button" onClick={() => setScreen('dex')}>View Pokédex</button>
-                </div>
-                <div className="pokemon-field-art">
-                  <img className="pokemon-meadow" src="/pokemon-dex/mareep-meadow.png" alt="A sunny meadow filled with Mareep, with Ampharos standing in the distance." />
-                  <img className="pokemon-field-ball" src="/pokemon-dex/pokeball.webp" alt="" />
-                </div>
-              </section>
-            )}
-            {isQuestTheme && (
               <section className="quest-profile" aria-labelledby="quest-profile-title">
                 <div className="quest-profile-heading">
                   <div>
@@ -634,8 +656,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 <p><strong>{item.name}</strong>{item.prescription && ' — ' + item.prescription}</p>
                 {item.notes && <p style={{ whiteSpace: 'pre-line' }}>{item.notes}</p>}
               </div>)}
-              <button className="main-button" onClick={() => setScreen('builder')}>{isQuestTheme ? 'Choose a workout' : 'Log Workout'}</button>
-              {workout.length > 0 && <button className="secondary-button" onClick={() => setScreen('workout')}>{isQuestTheme ? 'Continue workout' : 'Resume workout'}</button>}
+              <button className="main-button" onClick={() => setScreen(workout.length > 0 ? 'workout' : 'builder')}>{workout.length > 0 ? 'Continue workout' : isQuestTheme ? 'Choose a workout' : 'Log Workout'}</button>
             </section>
             {isQuestTheme && (
               <section className="reward-card">
@@ -647,6 +668,21 @@ const workout = weeklyWorkouts[selectedDay] || []
                 <div className="reward-pie" style={{ '--reward-progress': `${rewardProgress * 360}deg` }} role="img" aria-label={`${rewardPoints} of 4 reward points earned this month`}>
                   <strong>{Math.min(rewardPoints, 4)}</strong>
                   <span>/ 4</span>
+                </div>
+              </section>
+            )}
+            {isQuestTheme && (
+              <section className="pokemon-field-card" aria-labelledby="pokemon-field-title">
+                <div className="pokemon-field-copy">
+                  <img className="pokemon-wordmark" src="/pokemon-dex/pokemon-wordmark.png" alt="Pokémon" />
+                  <p className="pokemon-field-eyebrow">TRAINER DASHBOARD</p>
+                  <h3 id="pokemon-field-title">One step at a time.</h3>
+                  <p>Choose today’s workout. Complete activities in the app to earn Pokémon for your Pokédex.</p>
+                  <button className="secondary-button" type="button" onClick={() => setScreen('dex')}>View Pokédex</button>
+                </div>
+                <div className="pokemon-field-art">
+                  <img className="pokemon-meadow" src="/pokemon-dex/mareep-meadow.png" alt="A sunny meadow filled with Mareep, with Ampharos standing in the distance." />
+                  <img className="pokemon-field-ball" src="/pokemon-dex/pokeball.webp" alt="" />
                 </div>
               </section>
             )}
@@ -911,7 +947,7 @@ const workout = weeklyWorkouts[selectedDay] || []
                 setScreen('workout')
               }
             >
-              Start Workout
+              Continue Workout
             </button>
 
           )}
